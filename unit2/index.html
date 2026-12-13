@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>基础模块1 Unit 2 Transportation · 专属学习应用</title>
+<style>
+:root{
+  --indigo:#4f46e5; --violet:#7c3aed; --pink:#db2777;
+  --ink:#1e2233; --sub:#5b6478; --line:#e7e9f3;
+  --bg:#f4f6fd; --card:#ffffff;
+  --ok:#059669; --okbg:#ecfdf5; --no:#e11d48; --nobg:#fff1f2;
+  --amber:#d97706; --amberbg:#fffbeb;
+  --shadow:0 6px 22px rgba(79,70,229,.08),0 1px 3px rgba(0,0,0,.04);
+  --shadow-h:0 12px 34px rgba(79,70,229,.16),0 2px 6px rgba(0,0,0,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Segoe UI",Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.7;
+  background-image:radial-gradient(circle at 12% -5%,#e9e6ff 0,transparent 32%),radial-gradient(circle at 92% 0%,#e3f0ff 0,transparent 28%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+
+/* ===== header ===== */
+header{
+  background:linear-gradient(120deg,#4f46e5,#7c3aed 55%,#a21caf);
+  color:#fff;padding:30px 0 26px;position:relative;overflow:hidden;
+}
+header::after{content:"";position:absolute;right:-60px;top:-70px;width:260px;height:260px;border:36px solid rgba(255,255,255,.10);border-radius:50%}
+header::before{content:"";position:absolute;left:-40px;bottom:-90px;width:200px;height:200px;border:28px solid rgba(255,255,255,.08);border-radius:50%}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;z-index:1;flex-wrap:wrap}
+.hd h1{font-size:26px;letter-spacing:.5px;line-height:1.3}
+.hd h1 small{display:block;font-size:14px;font-weight:400;opacity:.9;margin-top:5px}
+.tagline{margin-top:12px;font-size:14px;opacity:.95;max-width:640px}
+.hd-actions{display:flex;align-items:center;gap:14px}
+.ring{position:relative;width:74px;height:74px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;font-weight:700;line-height:1}
+.ring .pct span{font-size:9px;font-weight:400;opacity:.85;margin-top:3px}
+.btn-ghost{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;padding:8px 14px;border-radius:10px;font-size:13px;cursor:pointer;transition:.2s}
+.btn-ghost:hover{background:rgba(255,255,255,.28)}
+
+/* ===== nav ===== */
+nav{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.nav-in{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:13px 15px;font-size:14px;color:var(--sub);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;font-weight:500;transition:.18s;position:relative}
+.tab:hover{color:var(--indigo)}
+.tab.on{color:var(--indigo);border-bottom-color:var(--indigo);font-weight:700}
+.badge{position:absolute;top:5px;right:3px;background:var(--no);color:#fff;font-size:10px;min-width:16px;height:16px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px;font-weight:700}
+
+main{padding:26px 0 70px}
+.section{display:none;animation:fade .3s ease}
+.section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.card h2{font-size:19px;margin-bottom:4px;display:flex;align-items:center;gap:9px}
+.card h2 .bar{width:4px;height:20px;border-radius:3px;background:linear-gradient(var(--indigo),var(--violet));flex:none}
+.card h3{font-size:15px;margin:18px 0 8px;color:var(--indigo)}
+.lead{color:var(--sub);font-size:14px;margin-bottom:14px}
+.muted{color:var(--sub);font-size:13px}
+.hl{background:linear-gradient(transparent 62%,#ffe08a 62%);font-weight:600}
+.en{font-family:"Segoe UI",Arial,sans-serif}
+.chip{display:inline-block;background:#eef2ff;color:var(--indigo);border-radius:7px;padding:1px 9px;font-size:12px;font-weight:600;margin:2px 4px 2px 0}
+.chip.g{background:var(--okbg);color:var(--ok)}
+.chip.o{background:var(--amberbg);color:var(--amber)}
+.chip.r{background:var(--nobg);color:var(--no)}
+
+/* overview */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.goal{background:linear-gradient(135deg,#f7f7ff,#eef4ff);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.goal .n{font-size:12px;color:var(--violet);font-weight:700;letter-spacing:1px}
+.goal p{margin-top:5px;font-size:14px}
+.quote{border-left:4px solid var(--amber);background:var(--amberbg);padding:12px 16px;border-radius:0 10px 10px 0;font-style:italic;color:#7c5b12;font-size:14px}
+
+/* vocab cards */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:8px}
+.vcard{perspective:800px;height:132px;cursor:pointer}
+.vinner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.vcard.flip .vinner{transform:rotateY(180deg)}
+.vface{position:absolute;inset:0;backface-visibility:hidden;border-radius:13px;padding:14px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.vfront{background:linear-gradient(135deg,#ffffff,#f6f4ff)}
+.vfront .w{font-size:19px;font-weight:700;color:var(--ink)}
+.vfront .ph{font-size:12px;color:var(--sub);margin-top:2px}
+.vfront .hint{font-size:11px;color:#a3a8bb;margin-top:8px}
+.vback{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;transform:rotateY(180deg)}
+.vback .pos{font-size:11px;opacity:.85}
+.vback .cn{font-size:14px;font-weight:600;margin-top:3px;line-height:1.4}
+.vback .fm{font-size:11px;opacity:.9;margin-top:7px;border-top:1px solid rgba(255,255,255,.3);padding-top:6px}
+
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f7f8ff;color:var(--indigo);font-weight:700;font-size:13px}
+tr:nth-child(even) td{background:#fbfcff}
+
+.pattern{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:11px;background:linear-gradient(135deg,#fff,#f8faff)}
+.pattern .sen{font-size:15px;font-weight:600;color:var(--ink)}
+.pattern .cn{font-size:13px;color:var(--sub);margin-top:4px}
+.pattern .pt{font-size:12px;color:var(--violet);margin-top:8px;background:#f3f0ff;display:inline-block;padding:2px 9px;border-radius:6px}
+
+.gram{border-left:3px solid var(--violet);padding:2px 0 2px 15px;margin:14px 0}
+.gram .t{font-weight:700;color:var(--violet);font-size:15px}
+.gram .d{font-size:14px;margin:5px 0}
+.tipbar{background:var(--amberbg);border:1px solid #fde68a;border-radius:10px;padding:11px 14px;font-size:13px;color:#7c5b12;margin-top:12px}
+
+/* text */
+.para{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:11px;background:#fff}
+.para .en{font-size:14.5px}
+.para .cn{font-size:13px;color:var(--sub);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.para .idx{display:inline-block;background:var(--indigo);color:#fff;font-size:11px;width:20px;height:20px;border-radius:50%;text-align:center;line-height:20px;margin-right:7px}
+.showcn{font-size:12px;color:var(--indigo);background:#eef2ff;border:0;border-radius:8px;padding:5px 11px;cursor:pointer;margin-top:8px}
+.showcn:hover{background:#e0e7ff}
+.para .cn.hide{display:none}
+.letter{background:#fffdf7;border:1px solid #fde68a;border-radius:12px;padding:16px 18px;font-size:14px;line-height:1.9}
+.letter .lbl{color:var(--amber);font-weight:700;font-size:12px}
+
+/* quiz */
+.qbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.qstat{font-size:13px;color:var(--sub)}
+.qstat b{color:var(--indigo);font-size:15px}
+.mod{font-size:13px;font-weight:700;color:var(--violet);margin:20px 0 10px;padding-bottom:6px;border-bottom:2px solid #ede9fe;display:flex;align-items:center;gap:8px}
+.mod .mk{background:var(--violet);color:#fff;font-size:11px;padding:1px 8px;border-radius:6px}
+.q{border:1px solid var(--line);border-radius:13px;padding:15px 17px;margin-bottom:12px;background:#fff;transition:.2s}
+.q.right{border-color:#a7f3d0;background:linear-gradient(135deg,#fff,#f0fdf8)}
+.q.wrong{border-color:#fecdd3;background:linear-gradient(135deg,#fff,#fff5f6)}
+.q .qt{font-size:14.5px;font-weight:600;margin-bottom:10px}
+.q .qt .no{display:inline-block;min-width:22px;height:22px;background:#eef2ff;color:var(--indigo);border-radius:6px;font-size:12px;line-height:22px;text-align:center;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{text-align:left;border:1px solid var(--line);background:#fafbff;border-radius:9px;padding:8px 13px;font-size:14px;cursor:pointer;transition:.15s;color:var(--ink)}
+.opt:hover{border-color:var(--indigo);background:#f2f4ff}
+.opt.sel{background:#eef2ff;border-color:var(--indigo);font-weight:600}
+.opt.c{background:var(--okbg)!important;border-color:var(--ok)!important;color:var(--ok)!important;font-weight:700}
+.opt.x{background:var(--nobg)!important;border-color:var(--no)!important;color:var(--no)!important;font-weight:700}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fillrow input{border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:14px;min-width:180px;flex:1;font-family:inherit}
+.fillrow input:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px #eef2ff}
+.mini{border:0;border-radius:9px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;background:var(--indigo);color:#fff}
+.mini:hover{background:#4338ca}
+.fb{font-size:13px;margin-top:10px;padding:9px 12px;border-radius:8px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.no{background:var(--nobg);color:var(--no)}
+.fb .ans{font-weight:700}
+
+/* wrong book */
+.witem{border:1px solid var(--line);border-left:4px solid var(--no);border-radius:11px;padding:13px 16px;margin-bottom:10px;background:#fff}
+.witem .qt{font-size:14px;font-weight:600}
+.witem .meta{font-size:12px;color:var(--sub);margin-top:5px}
+.witem .fb{margin-top:8px}
+.empty{text-align:center;color:var(--sub);padding:46px 10px;font-size:14px}
+.empty .big{font-size:40px;color:#c7cbe0;margin-bottom:8px}
+
+/* toast */
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:11px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:var(--shadow-h)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer{text-align:center;color:#9aa0b5;font-size:12px;padding:24px 0 34px}
+
+@media(max-width:600px){
+  .hd h1{font-size:21px}.card{padding:17px}.wrap{padding:0 14px}
+  .tab{padding:11px 12px;font-size:13px}
+}
+@media print{
+  header,nav,.showcn,.mini,.btn-ghost,#toast,.qbar{display:none!important}
+  body{background:#fff}.wrap{max-width:100%}
+  .section{display:block!important;page-break-before:always}
+  .card{box-shadow:none;border-color:#ccc}
+  .para .cn.hide{display:block}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <div>
+      <h1>Unit 2 · Transportation<small>高教版（第三版）中职英语·基础模块 1（上学期）</small></h1>
+      <div class="tagline">核心词汇 → 重点短语 → 重点句型 → 语法要点 → 课文精读 → 练习闯关 → 错题本，一站式搞定。</div>
+    </div>
+    <div class="hd-actions">
+      <div class="ring">
+        <svg width="74" height="74">
+          <circle cx="37" cy="37" r="31" stroke="rgba(255,255,255,.25)" stroke-width="7" fill="none"/>
+          <circle id="ringArc" cx="37" cy="37" r="31" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="195" stroke-dashoffset="195"/>
+        </svg>
+        <div class="pct"><div id="pctNum">0%</div><span>掌握度</span></div>
+      </div>
+      <button class="btn-ghost" onclick="resetAll()">重置进度</button>
+      <button class="btn-ghost" onclick="window.print()">打印/导出</button>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap nav-in" id="nav"></div></nav>
+
+<main class="wrap">
+  <section class="section on" id="s-overview"></section>
+  <section class="section" id="s-vocab"></section>
+  <section class="section" id="s-phrase"></section>
+  <section class="section" id="s-pattern"></section>
+  <section class="section" id="s-grammar"></section>
+  <section class="section" id="s-text"></section>
+  <section class="section" id="s-quiz"></section>
+  <section class="section" id="s-wrong"></section>
+</main>
+
+<div id="toast"></div>
+<footer>内容依据高教版《英语》基础模块 1（第三版） Unit 2 Transportation 整理 · 学习应用</footer>
+
+<script>
+/* ==================== DATA ==================== */
+const VOCAB = [{"w": "transportation", "ph": "/ˌtrænspɔːˈteɪʃn/", "pos": "n.", "cn": "交通；交通工具", "fm": "green transportation 绿色交通"}, {"w": "green", "ph": "/ɡriːn/", "pos": "adj.", "cn": "绿色的；环保的", "fm": "green travel 绿色出行"}, {"w": "subway", "ph": "/ˈsʌbweɪ/", "pos": "n.", "cn": "地铁", "fm": "take the subway 坐地铁"}, {"w": "taxi", "ph": "/ˈtæksi/", "pos": "n.", "cn": "出租车", "fm": "take a taxi 打车"}, {"w": "e-bike", "ph": "/ˈiː baɪk/", "pos": "n.", "cn": "电动自行车", "fm": "electric bike 的缩写"}, {"w": "library", "ph": "/ˈlaɪbrəri/", "pos": "n.", "cn": "图书馆", "fm": "go to the library 去图书馆"}, {"w": "gym", "ph": "/dʒɪm/", "pos": "n.", "cn": "体育馆；健身房", "fm": "school gym 学校体育馆"}, {"w": "visitor", "ph": "/ˈvɪzɪtə(r)/", "pos": "n.", "cn": "游客", "fm": "visit v. 拜访；参观"}, {"w": "line", "ph": "/laɪn/", "pos": "n.", "cn": "（交通）线路；线条", "fm": "the right bus line 正确的公交线路"}, {"w": "direction", "ph": "/dəˈrekʃn/", "pos": "n.", "cn": "方向", "fm": "in the wrong direction 坐反方向"}, {"w": "stop", "ph": "/stɒp/", "pos": "n./v.", "cn": "车站；停止", "fm": "get off at the next stop 下一站下车"}, {"w": "station", "ph": "/ˈsteɪʃn/", "pos": "n.", "cn": "车站；站", "fm": "subway station 地铁站"}, {"w": "instead", "ph": "/ɪnˈsted/", "pos": "adv.", "cn": "代替；反而", "fm": "Can I take a taxi instead?"}, {"w": "convenient", "ph": "/kənˈviːniənt/", "pos": "adj.", "cn": "方便的", "fm": "fast and convenient 又快又方便"}, {"w": "hotel", "ph": "/həʊˈtel/", "pos": "n.", "cn": "宾馆；旅社", "fm": "get to the hotel 到达酒店"}, {"w": "address", "ph": "/əˈdres/", "pos": "n.", "cn": "地址", "fm": "Our address: 30 Yingchuan Road."}, {"w": "district", "ph": "/ˈdɪstrɪkt/", "pos": "n.", "cn": "区", "fm": "Wenhua District 文华区"}, {"w": "airport", "ph": "/ˈeəpɔːt/", "pos": "n.", "cn": "机场", "fm": "from the airport 从机场"}, {"w": "terminal", "ph": "/ˈtɜːmɪnl/", "pos": "n.", "cn": "航站楼", "fm": "Terminal 1 Station 一号航站楼站"}, {"w": "express", "ph": "/ɪkˈspres/", "pos": "n.", "cn": "快线", "fm": "Airport Express 机场快线"}, {"w": "change", "ph": "/tʃeɪndʒ/", "pos": "v.", "cn": "换乘；改变", "fm": "change to Subway Line 2 换乘地铁2号线"}, {"w": "exit", "ph": "/ˈeksɪt/", "pos": "n.", "cn": "出口", "fm": "take Exit B 从B口出"}, {"w": "near", "ph": "/nɪə(r)/", "pos": "prep.", "cn": "临近", "fm": "near the East Exit 东出口附近"}, {"w": "cost", "ph": "/kɒst/", "pos": "n./v.", "cn": "费用；花费", "fm": "Cost: Free for hotel guests."}, {"w": "shared bike", "ph": "", "pos": "n.", "cn": "共享单车", "fm": "ride a shared bike 骑共享单车"}, {"w": "get to", "ph": "", "pos": "短语", "cn": "到达", "fm": "How can I get to the hotel?"}, {"w": "Summer Palace", "ph": "", "pos": "n.", "cn": "颐和园", "fm": "I want to go to the Summer Palace."}, {"w": "worry about", "ph": "", "pos": "短语", "cn": "对……担心", "fm": "Don't worry about it."}, {"w": "get on / off", "ph": "", "pos": "短语", "cn": "上车 / 下车", "fm": "get off at the next stop"}, {"w": "rush hour", "ph": "", "pos": "n.", "cn": "高峰期", "fm": "It's rush hour right now."}, {"w": "shuttle bus", "ph": "", "pos": "n.", "cn": "班车", "fm": "Take Shuttle Bus Line 6."}];
+const PHRASES = [{"en": "get to", "cn": "到达", "note": "How can I get to the library? 同义 arrive at / reach"}, {"en": "get on / get off", "cn": "上车 / 下车", "note": "get off at the next stop 在下一站下车"}, {"en": "change to", "cn": "换乘", "note": "Change to Subway Line 2 at Zhuquemen Station."}, {"en": "worry about", "cn": "担心", "note": "Don't worry about it. 别担心。"}, {"en": "rush hour", "cn": "高峰期", "note": "It's rush hour right now. 现在是高峰期。"}, {"en": "go along", "cn": "沿着……走", "note": "Go along the road and turn right."}, {"en": "go straight", "cn": "直走", "note": "Go straight, then you can see the library on your left."}, {"en": "turn left / right", "cn": "左转 / 右转", "note": "Turn left at the school gate."}, {"en": "on one's left / right", "cn": "在某人的左 / 右边", "note": "You can see Teaching Building 2 on your right."}, {"en": "at the first turning", "cn": "在第一个路口", "note": "turn right at the first turning"}, {"en": "take a taxi instead", "cn": "改坐出租车", "note": "instead 表示“代替、反而”，常放句末"}, {"en": "the right bus line", "cn": "正确的公交线路", "note": "This is the right bus line, but you're going in the wrong direction."}, {"en": "take Exit B", "cn": "从B口出站", "note": "Get off at Zhonghua Square Station and take Exit B."}, {"en": "on time", "cn": "准时", "note": "Please arrive at the airport at least two hours before your flight."}, {"en": "in front of", "cn": "在……前面", "note": "Take the bus at the front gate of the hotel."}, {"en": "ask for directions", "cn": "问路", "note": "Find someone nice, say hello, and ask for directions politely."}, {"en": "step by step", "cn": "一步一步地", "note": "The app tells you what to do step by step."}, {"en": "run out of battery", "cn": "没电", "note": "Your phone might run out of battery."}];
+const PATTERNS = [{"en": "Excuse me, could you tell me how to get to Teaching Building 2?", "cn": "打扰一下，您能告诉我怎么去第二教学楼吗？", "pt": "问路的礼貌句型，could you tell me 后接陈述语序。"}, {"en": "Turn right from here. Go along the road and turn left at the first turning.", "cn": "从这里右转，沿着这条路走，在第一个路口左转。", "pt": "指路用祈使句，动词原形开头。"}, {"en": "I need to go to the library. Can you tell me how to get there?", "cn": "我要去图书馆，您能告诉我怎么去吗？", "pt": "Can you tell me…？口语化问路。"}, {"en": "This is the right bus line, but you're going in the wrong direction.", "cn": "这是正确的公交线路，但您坐反方向了。", "pt": "but 表转折；in the wrong direction 方向错了。"}, {"en": "Don't worry about it. Just get off at the next stop.", "cn": "别担心，在下一站下车就行。", "pt": "否定祈使句 Don't + 动词原形。"}, {"en": "It's rush hour right now. A taxi may take too long. You'd better take the subway.", "cn": "现在是高峰期，打车可能要很久，您最好坐地铁。", "pt": "You'd better + 动词原形，表示建议。"}, {"en": "How long does it take by subway? — About half an hour. It's fast and convenient.", "cn": "坐地铁要多久？——大约半小时，又快又方便。", "pt": "How long does it take…？询问用时。"}, {"en": "Take Shuttle Bus Line 6 and get off at Zhonghua Hotel Station.", "cn": "乘坐机场巴士6号线，在中华酒店站下车。", "pt": "交通指南常用祈使句，直接给指令。"}, {"en": "First, take Airport Express from Terminal 1 Station. Then, change to Subway Line 2.", "cn": "先在一号航站楼站乘机场快线，然后换乘地铁2号线。", "pt": "first / then / finally 串联步骤。"}, {"en": "The app shows you where to go and tells you what to do step by step.", "cn": "这个应用会告诉你要去哪里，并一步步告诉你怎么做。", "pt": "疑问词 + 不定式（where to go / what to do）。"}];
+const GRAMMAR = [{"t": "一、祈使句的形式", "d": "祈使句用来<b>给出指令、建议、提示或邀请</b>，通常省略主语 you，以<b>动词原形</b>开头。否定形式在句首加 Don't。", "ex": [["肯定祈使句", "Take Shuttle Bus Line 6.", "乘坐6号线班车"], ["肯定祈使句", "Enjoy your visit!", "祝您游玩愉快"], ["肯定祈使句", "Get off at Zhonghua Square Station and take Exit B.", "下车并从B口出"], ["否定祈使句", "Don't worry about it.", "别担心"], ["否定祈使句", "Do not smoke.", "禁止吸烟"], ["Let's 句型", "Let's take the subway.", "建议一起坐地铁"]], "tip": "记住：祈使句开头一定是动词原形，否定是 Don't + 动词原形。"}, {"t": "二、祈使句的情景匹配", "d": "教材用“看到什么情景 → 该说什么”的方式训练祈使句，要把<strong>语言和场合</strong>对上号。", "ex": [["图书馆", "Be quiet, please!", "保持安静"], ["车来了", "Hurry up!", "快点"], ["天冷", "Take your coat.", "带上外套"], ["对方疲惫", "Please get some rest.", "请休息一下"], ["高峰期", "Let's take the subway.", "一起坐地铁"], ["安慰别人", "Don't worry.", "别担心"]], "tip": "礼貌一点可在句首或句末加 please：Be quiet, please! / Please get some rest."}];
+const TEXTP = [{"en": "Where is the hotel? Our address: 30 Yingchuan Road, Wenhua District, Hulan City.", "cn": "酒店在哪里？我们的地址是：呼兰市文华区迎川路30号。"}, {"en": "How can I get to the hotel from the airport? Shuttle Bus (6:00 a.m. to 9:00 p.m.): Take Shuttle Bus Line 6 and get off at Zhonghua Hotel Station.", "cn": "怎么从机场到酒店？机场巴士（6:00—21:00）：乘6号线机场巴士，在中华酒店站下车。"}, {"en": "Subway (5:00 a.m. to 11:00 p.m.): Take the Airport Express from Terminal 1 Station. Change to Subway Line 2 at Zhuquemen Station. Get off at Zhonghua Square Station and take Exit B.", "cn": "地铁（5:00—23:00）：从一号航站楼站乘机场快线，在朱雀门站换乘地铁2号线，在中华广场站下车并从B口出站。"}, {"en": "Taxi (24 hours a day): The taxi station is outside Gate 1. It takes about one hour to get to the hotel.", "cn": "出租车（24小时）：出租车站在一号门外，到酒店约需一小时。"}, {"en": "How can I get to the hotel from the Train Station? Subway (5:00 a.m. to 11:00 p.m.): Take Subway Line 2 from the Train Station. Get off at Zhonghua Square Station and take Exit B.", "cn": "怎么从火车站到酒店？地铁（5:00—23:00）：从火车站乘地铁2号线，在中华广场站下车并从B口出站。"}, {"en": "Bus (5:00 a.m. to 11:30 p.m.): Take Bus 707 and get off at Zhonghua Square South Station.", "cn": "公交车（5:00—23:30）：乘707路公交，在中华广场南站下车。"}, {"en": "Taxi (24 hours a day): The taxi station is near the East Exit. It takes about half an hour to get to the hotel.", "cn": "出租车（24小时）：出租车站在东出口附近，到酒店约需半小时。"}, {"en": "Ella Baker: I need to go to the library. Can you tell me how to get there? — Lin Yang: Of course. Turn left from here. Go along the road and turn right at the first turning. Go straight, then you can see the library on your left.", "cn": "艾拉：我要去图书馆，您能告诉我怎么走吗？——林阳：当然。从这里左转，沿路走，在第一个路口右转，直走就能看到图书馆在你的左边。"}];
+const ADVICE = "Hi! You can get to our hotel by airport shuttle bus, subway, or taxi.\n\nBy Shuttle Bus: The airport shuttle bus goes directly to our hotel. Take Shuttle Bus Line 6 from the airport and get off at Zhonghua Hotel Station.\n\nBy Subway: The subway is convenient, especially during rush hour. First, take Airport Express from Terminal 1 Station. Then, change to Subway Line 2 at Zhuquemen Station. Finally, get off at Zhonghua Square Station and take Exit B.\n\nBy Taxi: Take a taxi at the taxi station outside Gate 1. It takes about one hour to get to our hotel. Our address: 30 Yingchuan Road, Wenhua District, Hulan City.";
+const EASYMIST = ["祈使句以动词原形开头：Take Bus 707. 不要写 Takes / Taking。", "否定祈使句是 Don't + 动词原形：Don't worry about it.", "get on / get off 是“上车 / 下车”；get to 是“到达”，别混用。", "change to 表示“换乘”：change to Subway Line 2，介词 to 不能省。", "in the wrong direction 是“坐反方向”，direction 前用 in。", "instead 表示“代替”，常放句末：Can I take a taxi instead?", "address 是“地址”，exit 是“出口”，terminal 是“航站楼”，三者不同。", "How long does it take…？问用时，回答用 About half an hour. 不要回答距离。"];
+const QUIZ = [{"id": 1, "mod": "核心词汇", "type": "choice", "q": "“subway”的意思是？", "opts": ["地铁", "出租车", "公交车", "飞机"], "ans": "地铁"}, {"id": 2, "mod": "核心词汇", "type": "choice", "q": "“convenient”的意思是？", "opts": ["方便的", "昂贵的", "拥挤的", "安静的"], "ans": "方便的"}, {"id": 3, "mod": "核心词汇", "type": "choice", "q": "“terminal”在机场指什么？", "opts": ["航站楼", "售票处", "行李箱", "登机牌"], "ans": "航站楼"}, {"id": 4, "mod": "核心词汇", "type": "choice", "q": "“direction”的意思是？", "opts": ["方向", "距离", "速度", "时间"], "ans": "方向"}, {"id": 5, "mod": "核心词汇", "type": "fill", "q": "“出租车”的英文名词是？（只填一个单词）", "ans": "taxi", "accept": ["taxi"]}, {"id": 6, "mod": "核心词汇", "type": "choice", "q": "“address”的意思是？", "opts": ["地址", "区", "车站", "出口"], "ans": "地址"}, {"id": 7, "mod": "核心词汇", "type": "fill", "q": "“出口”的英文名词是？（只填一个单词）", "ans": "exit", "accept": ["exit"]}, {"id": 8, "mod": "核心词汇", "type": "choice", "q": "“rush hour”的意思是？", "opts": ["高峰期", "凌晨", "午休", "节假日"], "ans": "高峰期"}, {"id": 9, "mod": "重点短语", "type": "choice", "q": "“get off”的意思是？", "opts": ["下车", "上车", "到达", "换乘"], "ans": "下车"}, {"id": 10, "mod": "重点短语", "type": "choice", "q": "“worry about”的意思是？", "opts": ["担心", "等待", "寻找", "讨论"], "ans": "担心"}, {"id": 11, "mod": "重点短语", "type": "choice", "q": "“change to Subway Line 2”表示？", "opts": ["换乘地铁2号线", "乘坐2路公交", "步行两公里", "离开2号出口"], "ans": "换乘地铁2号线"}, {"id": 12, "mod": "重点短语", "type": "fill", "q": "“到达”的英文短语是？（两个单词）", "ans": "get to", "accept": ["get to", "Get to"]}, {"id": 13, "mod": "重点短语", "type": "choice", "q": "“go straight”的意思是？", "opts": ["直走", "左转", "右转", "掉头"], "ans": "直走"}, {"id": 14, "mod": "语法要点", "type": "judge", "q": "祈使句通常省略主语 you，以动词原形开头。", "ans": "对", "opts": ["对", "错"]}, {"id": 15, "mod": "语法要点", "type": "choice", "q": "Don't ___ about it.", "opts": ["worry", "worries", "worried", "worrying"], "ans": "worry"}, {"id": 16, "mod": "语法要点", "type": "fill", "q": "___ your coat. It's very cold today. 补全祈使句（只填一个单词）", "ans": "Take", "accept": ["Take", "take"]}, {"id": 17, "mod": "语法要点", "type": "choice", "q": "Let's ___ the subway.", "opts": ["take", "takes", "taking", "took"], "ans": "take"}, {"id": 18, "mod": "语法要点", "type": "judge", "q": "“Be quiet, please!”是祈使句。", "ans": "对", "opts": ["对", "错"]}, {"id": 19, "mod": "重点句型", "type": "choice", "q": "“Could you tell me how to get to the library?”的合适答语是？", "opts": ["Turn left at the school gate.", "Yes, I could.", "No, thanks.", "I'm fine."], "ans": "Turn left at the school gate."}, {"id": 20, "mod": "重点句型", "type": "choice", "q": "“How long does it take by subway?”的合适回答是？", "opts": ["About half an hour.", "It's 2 kilometers.", "By bus.", "Yes, please."], "ans": "About half an hour."}, {"id": 21, "mod": "重点句型", "type": "choice", "q": "___ this the right bus? — Yes, it is.", "opts": ["Is", "Are", "Do", "Does"], "ans": "Is"}, {"id": 22, "mod": "重点句型", "type": "judge", "q": "“What's next?”可以用来询问下一步该做什么。", "ans": "对", "opts": ["对", "错"]}, {"id": 23, "mod": "课文理解", "type": "choice", "q": "机场巴士6号线的运营时间是？", "opts": ["5:00—23:00", "6:00—21:00", "24小时", "5:00—11:30"], "ans": "6:00—21:00"}, {"id": 24, "mod": "课文理解", "type": "choice", "q": "从机场坐地铁去酒店，要在哪站换乘2号线？", "opts": ["中华广场站", "朱雀门站", "中华酒店站", "东出口站"], "ans": "朱雀门站"}, {"id": 25, "mod": "课文理解", "type": "choice", "q": "从火车站乘出租车到酒店大约需要多久？", "opts": ["约两小时", "约一小时", "约半小时", "约十分钟"], "ans": "约半小时"}, {"id": 26, "mod": "课文理解", "type": "judge", "q": "机场巴士6号线在中华广场站下车。", "ans": "错", "opts": ["对", "错"]}, {"id": 27, "mod": "易错辨析", "type": "choice", "q": "“get on”的反义短语是？", "opts": ["get off", "get to", "get up", "get in"], "ans": "get off"}, {"id": 28, "mod": "易错辨析", "type": "choice", "q": "It's rush hour. You'd better ___ the subway.", "opts": ["take", "takes", "taking", "took"], "ans": "take"}, {"id": 29, "mod": "易错辨析", "type": "judge", "q": "“instead”表示“代替；反而”。", "ans": "对", "opts": ["对", "错"]}, {"id": 30, "mod": "易错辨析", "type": "fill", "q": "“担心”的英文短语是？（两个单词）", "ans": "worry about", "accept": ["worry about", "Worry about"]}];
+const OVERVIEW_LEAD = "Unit 2 Transportation（交通）——认识城市交通工具、问路与指路、推荐交通方式、读懂酒店交通指南，学会为客人规划绿色出行路线。";
+const QUOTE = "The journey of a thousand miles begins with a single step.";
+const QUOTE_BY = "Lao Tzu";
+const QUOTE_CN = "千里之行，始于足下。——老子";
+const GOALS = ["分享绿色出行的想法（share ideas on green transportation）", "谈论城市交通工具（talk about means of city transportation）", "问路与指路（ask for and give directions）", "交流交通方案（exchange ideas about transportation plans）", "写出交通方案（write transportation plans）"];
+const TEXT_TITLE = "How Can I Get to the Hotel?";
+const TEXT_LEAD = "课文是酒店服务指南中的常见问题（FAQ），说明从机场和火车站到中华酒店的公共交通方案。点击段落下方可看中文对照。";
+const WRITING_TITLE = "为外国客人写交通咨询回复";
+const WRITING_LEAD = "教材活动 13 的写作任务：根据航班信息，向客人推荐到酒店的交通方式。按“总述 → 分方式 → 地址收尾”写。";
+const WRITING_TABLE_TITLE = "交通方案写作框架";
+const WTABLE = [["方式", "路线", "时间 / 特点"], ["机场巴士", "6号线 → 中华酒店站", "6:00—21:00，直达"], ["地铁", "机场快线 → 朱雀门换2号线 → 中华广场B口", "5:00—23:00，高峰期方便"], ["出租车", "一号门外出租车站点", "24小时，约1小时"]];
+const WORDFAM = [["visit 拜访", "visitor n. 游客；visiting n. 参观", "a visitor to the Summer Palace"], ["convenience 方便", "convenient adj. 方便的；conveniently adv.", "It's fast and convenient."], ["change 改变", "change n. 零钱；改变", "change to Line 2 换乘2号线"], ["direct 直接的", "direction n. 方向；directly adv. 直接地", "in the wrong direction"], ["travel 旅行", "transportation n. 交通；traveler n. 旅行者", "green transportation"], ["share 分享", "shared adj. 共享的", "shared bike 共享单车"]];
+const PHRASE_TIP = "指路祈使句三连：Turn left / Go along / Go straight；问路用 Could you tell me how to get to…？";
+const GRAMMAR_LEAD = "本单元语法：祈使句（imperative sentences）。教材在指路、给建议和交通提示中大量使用。";
+/* ==================== STATE ==================== */
+const KEY="basic1_u2_app_v1";
+let state=JSON.parse(localStorage.getItem(KEY)||"{}");
+if(!state.wrong)state.wrong={};       // {qid:{count,ts}}
+if(!state.answered)state.answered={};  // {qid: true/false}
+if(!state.flipped)state.flipped={};    // {wordIdx:true}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));refreshBadge();refreshRing();}
+
+const SECTIONS=[
+  {id:"overview",name:"单元概览"},{id:"vocab",name:"核心词汇"},{id:"phrase",name:"重点短语"},
+  {id:"pattern",name:"重点句型"},{id:"grammar",name:"语法要点"},{id:"text",name:"课文精读"},
+  {id:"quiz",name:"练习闯关"},{id:"wrong",name:"错题本"}
+];
+
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),1900);}
+
+/* ==================== NAV ==================== */
+function buildNav(){
+  const nav=document.getElementById("nav");
+  nav.innerHTML=SECTIONS.map((s,i)=>`<div class="tab ${i===0?'on':''}" data-id="${s.id}" onclick="go('${s.id}')">${s.name}${s.id==='wrong'?'<span class="badge" id="badge" style="display:none">0</span>':''}</div>`).join("");
+}
+function go(id){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.id===id));
+  document.querySelectorAll(".section").forEach(s=>s.classList.toggle("on",s.id==="s-"+id));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(id==="wrong")renderWrong();
+}
+function refreshBadge(){
+  const b=document.getElementById("badge");if(!b)return;
+  const n=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).length;
+  b.style.display=n?"flex":"none";b.textContent=n;
+}
+function refreshRing(){
+  const total=QUIZ.length;
+  const done=Object.keys(state.answered).length;
+  const right=Object.values(state.answered).filter(Boolean).length;
+  const flip=Object.keys(state.flipped).length;
+  const pct=Math.round((right*0.7+Math.min(flip,VOCAB.length)*0.3)/(total*0.7+VOCAB.length*0.3)*100);
+  document.getElementById("pctNum").textContent=pct+"%";
+  document.getElementById("ringArc").style.strokeDashoffset=195-195*pct/100;
+}
+
+
+
+/* ==================== RENDER SECTIONS ==================== */
+function renderOverview(){
+  document.getElementById("s-overview").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>本单元学什么</h2>
+    <p class="lead">${OVERVIEW_LEAD}</p>
+    <div class="quote">“${QUOTE}” — ${QUOTE_BY}<br>${QUOTE_CN}</div>
+    <h3>学习目标（In this unit, you will…）</h3>
+    <div class="grid2">
+      ${GOALS.map((g,i)=>`<div class="goal"><div class="n">GOAL 0${i+1}</div><p>${g}</p></div>`).join("")}
+    </div>
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>使用说明</h2>
+    <p class="lead">按左侧顺序学，最后做练习闯关。做错的题会自动进入“错题本”，重做正确后即可移出。进度自动保存在本机。</p>
+    <p class="muted">词汇卡片点击可翻面看释义；课文段落点击“看译文”可展开中文对照；“打印/导出”可生成纸质版。</p>
+  </div>`;
+}
+function renderVocab(){
+  const cards=VOCAB.map((v,i)=>`
+    <div class="vcard ${state.flipped[i]?'flip':''}" onclick="flipCard(${i})">
+      <div class="vinner">
+        <div class="vface vfront"><div class="w en">${v.w}</div><div class="ph en">${v.ph||'&nbsp;'}</div><div class="hint">点击翻面看释义 ↻</div></div>
+        <div class="vface vback"><div class="pos">${v.pos}</div><div class="cn">${v.cn}</div><div class="fm">${v.fm||'&nbsp;'}</div></div>
+      </div>
+    </div>`).join("");
+  document.getElementById("s-vocab").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>核心词汇（${VOCAB.length} 个）</h2>
+    <p class="lead">点击卡片翻面记忆：正面单词 + 音标，背面词性 + 释义 + 词族搭配。内容严格来自教材词汇表与单元注释。</p>
+    <div class="vgrid">${cards}</div>
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>高频词族（构词记忆）</h2>
+    <table><thead><tr><th>动词 / 基础词</th><th>派生词</th><th>核心搭配</th></tr></thead><tbody>
+      ${WORDFAM.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}
+    </tbody></table>
+  </div>`;
+}
+function flipCard(i){
+  state.flipped[i]=!state.flipped[i];save();
+  const el=document.querySelectorAll(".vcard")[i];if(el)el.classList.toggle("flip",state.flipped[i]);
+}
+function renderPhrase(){
+  document.getElementById("s-phrase").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>重点短语（${PHRASES.length} 个）</h2>
+    <p class="lead">短语是完形、语法填空和写作的高频考点，注意介词搭配。</p>
+    <table><thead><tr><th style="width:32%">短语</th><th style="width:26%">释义</th><th>搭配要点 / 教材例句</th></tr></thead><tbody>
+    ${PHRASES.map(p=>`<tr><td class="en"><b>${p.en}</b></td><td>${p.cn}</td><td class="muted">${p.note}</td></tr>`).join("")}
+    </tbody></table>
+    <div class="tipbar">${PHRASE_TIP}</div>
+  </div>`;
+}
+function renderPattern(){
+  document.getElementById("s-pattern").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>重点句型（${PATTERNS.length} 句）</h2>
+    <p class="lead">全部选自教材课文与单元注释，建议背诵加粗句型，写作可直接迁移。</p>
+    ${PATTERNS.map(p=>`<div class="pattern"><div class="sen en">${p.en}</div><div class="cn">${p.cn}</div><div class="pt">${p.pt}</div></div>`).join("")}
+  </div>`;
+}
+function renderGrammar(){
+  document.getElementById("s-grammar").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>语法要点</h2>
+    <p class="lead">${GRAMMAR_LEAD}</p>
+    ${GRAMMAR.map(g=>`
+      <div class="gram"><div class="t">${g.t}</div><div class="d">${g.d}</div>
+      <table><thead><tr><th style="width:22%">类型</th><th style="width:33%">说明</th><th>例子</th></tr></thead><tbody>
+      ${g.ex.map(e=>`<tr><td>${e[0]}</td><td>${e[1]}</td><td class="en">${e[2]}</td></tr>`).join("")}
+      </tbody></table>
+      <div class="tipbar">${g.tip}</div></div>`).join("")}
+  </div>`;
+}
+function renderText(){
+  document.getElementById("s-text").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>课文精读 · ${TEXT_TITLE}</h2>
+    <p class="lead">${TEXT_LEAD}</p>
+    ${TEXTP.map((p,i)=>`<div class="para"><div class="en"><span class="idx">${i+1}</span>${p.en}</div><div class="cn hide">${p.cn}</div><button class="showcn" onclick="toggleCn(this)">看译文</button></div>`).join("")}
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>写作范文 · ${WRITING_TITLE}</h2>
+    <p class="lead">${WRITING_LEAD}</p>
+    <div class="letter en">${ADVICE.replace(/\n/g,"<br>")}</div>
+    <h3>${WRITING_TABLE_TITLE}</h3>
+    <table><thead><tr>${WTABLE[0].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>
+    ${WTABLE.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}
+    </tbody></table>
+    <h3>考前必看 · 易错点清单</h3>
+    ${EASYMIST.map((m,i)=>`<div style="font-size:14px;padding:4px 0"><span class="chip o">${i+1}</span>${m}</div>`).join("")}
+  </div>`;
+}
+function toggleCn(btn){
+  const cn=btn.previousElementSibling;cn.classList.toggle("hide");
+  btn.textContent=cn.classList.contains("hide")?"看译文":"收起译文";
+}
+
+/* ==================== QUIZ ==================== */
+function renderQuiz(){
+  const mods=[...new Set(QUIZ.map(q=>q.mod))];
+  let html=`
+  <div class="card">
+    <div class="qbar">
+      <div><h2 style="display:inline"><span class="bar" style="display:inline-block;vertical-align:middle"></span> 练习闯关</h2></div>
+      <div class="qstat">已答 <b id="qDone">0</b> / ${QUIZ.length} 题 · 正确 <b id="qRight">0</b> 题 · 错题本 <b id="qWrong">0</b> 题</div>
+    </div>
+    <p class="lead">共 ${QUIZ.length} 题，含选择、填空、判断。填空答案都很短（多为单词或短语）；做错的题会自动进错题本。</p>
+  </div>`;
+  mods.forEach(m=>{
+    html+=`<div class="mod"><span class="mk">${m}</span></div>`;
+    QUIZ.filter(q=>q.mod===m).forEach(q=>{html+=qHtml(q);});
+  });
+  document.getElementById("s-quiz").innerHTML=html;
+  updateQuizStat();
+}
+function qHtml(q){
+  let body="";
+  if(q.type==="choice"||q.type==="judge"){
+    body=`<div class="opts">${q.opts.map(o=>`<button class="opt" data-q="${q.id}" data-v="${o.replace(/"/g,'&quot;')}" onclick="pick(this,${q.id})">${o}</button>`).join("")}</div>`;
+  }else{
+    body=`<div class="fillrow"><input type="text" id="in${q.id}" placeholder="在此输入答案" onkeydown="if(event.key==='Enter')submitFill(${q.id})"><button class="mini" onclick="submitFill(${q.id})">确定</button></div>`;
+  }
+  return `<div class="q" id="q${q.id}"><div class="qt"><span class="no">${q.id}</span>${q.q}</div>${body}<div class="fb" id="fb${q.id}"></div></div>`;
+}
+function norm(s){return String(s).trim().toLowerCase().replace(/[\s，。！？、；：""''（）]/g,"").replace(/[，,]$/,"");}
+function judge(qid,val){
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=q.type==="fill"?(q.accept||[q.ans]).some(a=>norm(a)===norm(val)):norm(val)===norm(q.ans);
+  state.answered[qid]=ok;
+  if(!ok){state.wrong[qid]={count:(state.wrong[qid]?state.wrong[qid].count:0)+1,ts:Date.now()};}
+  else{delete state.wrong[qid];}
+  save();
+  const box=document.getElementById("q"+qid);box.classList.remove("right","wrong");box.classList.add(ok?"right":"wrong");
+  const fb=document.getElementById("fb"+qid);
+  fb.className="fb show "+(ok?"ok":"no");
+  fb.innerHTML=ok?"回答正确！":`正确答案：<span class="ans">${q.ans}</span>${q.type==="fill"?'（你的答案：'+val+'）':''}`;
+  updateQuizStat();
+  return ok;
+}
+function pick(btn,qid){
+  const q=document.getElementById("q"+qid);
+  if(q.dataset.done==="1")return;
+  q.querySelectorAll(".opt").forEach(b=>b.classList.remove("sel"));btn.classList.add("sel");
+  q.dataset.done="1";
+  judge(qid,btn.dataset.v);
+  // 标记正确选项
+  const quiz=QUIZ.find(x=>x.id===qid);
+  q.querySelectorAll(".opt").forEach(b=>{if(norm(b.dataset.v)===norm(quiz.ans))b.classList.add("c");else if(b===btn)b.classList.add("x");});
+}
+function submitFill(qid){
+  const q=document.getElementById("q"+qid);
+  if(q.dataset.done==="1")return;
+  const inp=document.getElementById("in"+qid);const v=inp.value.trim();
+  if(!v){toast("请先输入答案");return;}
+  q.dataset.done="1";inp.disabled=true;
+  judge(qid,v);
+}
+function updateQuizStat(){
+  const d=Object.keys(state.answered).length;
+  const r=Object.values(state.answered).filter(Boolean).length;
+  const w=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).length;
+  const a=document.getElementById("qDone"),b=document.getElementById("qRight"),c=document.getElementById("qWrong");
+  if(a)a.textContent=d;if(b)b.textContent=r;if(c)c.textContent=w;
+}
+
+/* ==================== WRONG BOOK ==================== */
+function renderWrong(){
+  const ids=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).map(Number);
+  const el=document.getElementById("s-wrong");
+  if(!ids.length){el.innerHTML=`<div class="card"><div class="empty"><div class="big">◎</div>错题本还是空的，先去做练习闯关吧。</div></div>`;return;}
+  el.innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>错题本（${ids.length} 题）</h2>
+    <p class="lead">这些题之前做错了。重做正确后会自动从错题本移出。答错次数越多，越要重点复习。</p>
+    ${ids.map(id=>{
+      const q=QUIZ.find(x=>x.id===id);
+      let input="";
+      if(q.type==="choice"||q.type==="judge"){
+        input=`<div class="opts">${q.opts.map(o=>`<button class="opt" onclick="redoPick(this,${q.id},'${o.replace(/'/g,"\\'")}')">${o}</button>`).join("")}</div>`;
+      }else{
+        input=`<div class="fillrow"><input type="text" id="rw${q.id}" placeholder="输入答案"><button class="mini" onclick="redoFill(${q.id})">确定</button></div>`;
+      }
+      return `<div class="witem" id="w${q.id}"><div class="qt"><span class="chip r">错 ${state.wrong[id].count} 次</span> ${q.q}</div><div class="meta">模块：${q.mod}</div>${input}<div class="fb" id="wfb${q.id}"></div></div>`;
+    }).join("")}
+  </div>`;
+}
+function redoPick(btn,qid,val){
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=norm(val)===norm(q.ans);
+  const fb=document.getElementById("wfb"+qid);fb.className="fb show "+(ok?"ok":"no");
+  if(ok){fb.innerHTML="重做正确，已移出错题本！";state.answered[qid]=true;delete state.wrong[qid];save();setTimeout(renderWrong,900);}
+  else{fb.innerHTML="还不对，再想想。正确答案："+q.ans;state.wrong[qid].count++;save();}
+}
+function redoFill(qid){
+  const inp=document.getElementById("rw"+qid);const v=inp.value.trim();
+  if(!v){toast("请先输入答案");return;}
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=(q.accept||[q.ans]).some(a=>norm(a)===norm(v));
+  const fb=document.getElementById("wfb"+qid);fb.className="fb show "+(ok?"ok":"no");
+  if(ok){fb.innerHTML="重做正确，已移出错题本！";state.answered[qid]=true;delete state.wrong[qid];save();setTimeout(renderWrong,900);}
+  else{fb.innerHTML="还不对，再想想。正确答案："+q.ans;state.wrong[qid].count++;save();}
+}
+
+/* ==================== RESET ==================== */
+function resetAll(){
+  if(!confirm("确定要清空所有学习进度、答题记录和错题本吗？此操作不可恢复。"))return;
+  state={wrong:{},answered:{},flipped:{}};save();
+  renderVocab();renderQuiz();renderWrong();updateQuizStat();
+  toast("进度已重置");
+}
+
+/* ==================== INIT ==================== */
+buildNav();
+renderOverview();renderVocab();renderPhrase();renderPattern();renderGrammar();renderText();renderQuiz();
+refreshBadge();refreshRing();
+</script>
+</body>
+</html>
