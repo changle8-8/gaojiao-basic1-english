@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>基础模块1 Unit 3 Shopping · 专属学习应用</title>
+<style>
+:root{
+  --indigo:#4f46e5; --violet:#7c3aed; --pink:#db2777;
+  --ink:#1e2233; --sub:#5b6478; --line:#e7e9f3;
+  --bg:#f4f6fd; --card:#ffffff;
+  --ok:#059669; --okbg:#ecfdf5; --no:#e11d48; --nobg:#fff1f2;
+  --amber:#d97706; --amberbg:#fffbeb;
+  --shadow:0 6px 22px rgba(79,70,229,.08),0 1px 3px rgba(0,0,0,.04);
+  --shadow-h:0 12px 34px rgba(79,70,229,.16),0 2px 6px rgba(0,0,0,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Segoe UI",Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.7;
+  background-image:radial-gradient(circle at 12% -5%,#e9e6ff 0,transparent 32%),radial-gradient(circle at 92% 0%,#e3f0ff 0,transparent 28%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+
+/* ===== header ===== */
+header{
+  background:linear-gradient(120deg,#4f46e5,#7c3aed 55%,#a21caf);
+  color:#fff;padding:30px 0 26px;position:relative;overflow:hidden;
+}
+header::after{content:"";position:absolute;right:-60px;top:-70px;width:260px;height:260px;border:36px solid rgba(255,255,255,.10);border-radius:50%}
+header::before{content:"";position:absolute;left:-40px;bottom:-90px;width:200px;height:200px;border:28px solid rgba(255,255,255,.08);border-radius:50%}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;z-index:1;flex-wrap:wrap}
+.hd h1{font-size:26px;letter-spacing:.5px;line-height:1.3}
+.hd h1 small{display:block;font-size:14px;font-weight:400;opacity:.9;margin-top:5px}
+.tagline{margin-top:12px;font-size:14px;opacity:.95;max-width:640px}
+.hd-actions{display:flex;align-items:center;gap:14px}
+.ring{position:relative;width:74px;height:74px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;font-weight:700;line-height:1}
+.ring .pct span{font-size:9px;font-weight:400;opacity:.85;margin-top:3px}
+.btn-ghost{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;padding:8px 14px;border-radius:10px;font-size:13px;cursor:pointer;transition:.2s}
+.btn-ghost:hover{background:rgba(255,255,255,.28)}
+
+/* ===== nav ===== */
+nav{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.nav-in{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:13px 15px;font-size:14px;color:var(--sub);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;font-weight:500;transition:.18s;position:relative}
+.tab:hover{color:var(--indigo)}
+.tab.on{color:var(--indigo);border-bottom-color:var(--indigo);font-weight:700}
+.badge{position:absolute;top:5px;right:3px;background:var(--no);color:#fff;font-size:10px;min-width:16px;height:16px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px;font-weight:700}
+
+main{padding:26px 0 70px}
+.section{display:none;animation:fade .3s ease}
+.section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.card h2{font-size:19px;margin-bottom:4px;display:flex;align-items:center;gap:9px}
+.card h2 .bar{width:4px;height:20px;border-radius:3px;background:linear-gradient(var(--indigo),var(--violet));flex:none}
+.card h3{font-size:15px;margin:18px 0 8px;color:var(--indigo)}
+.lead{color:var(--sub);font-size:14px;margin-bottom:14px}
+.muted{color:var(--sub);font-size:13px}
+.hl{background:linear-gradient(transparent 62%,#ffe08a 62%);font-weight:600}
+.en{font-family:"Segoe UI",Arial,sans-serif}
+.chip{display:inline-block;background:#eef2ff;color:var(--indigo);border-radius:7px;padding:1px 9px;font-size:12px;font-weight:600;margin:2px 4px 2px 0}
+.chip.g{background:var(--okbg);color:var(--ok)}
+.chip.o{background:var(--amberbg);color:var(--amber)}
+.chip.r{background:var(--nobg);color:var(--no)}
+
+/* overview */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.goal{background:linear-gradient(135deg,#f7f7ff,#eef4ff);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.goal .n{font-size:12px;color:var(--violet);font-weight:700;letter-spacing:1px}
+.goal p{margin-top:5px;font-size:14px}
+.quote{border-left:4px solid var(--amber);background:var(--amberbg);padding:12px 16px;border-radius:0 10px 10px 0;font-style:italic;color:#7c5b12;font-size:14px}
+
+/* vocab cards */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:8px}
+.vcard{perspective:800px;height:132px;cursor:pointer}
+.vinner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.vcard.flip .vinner{transform:rotateY(180deg)}
+.vface{position:absolute;inset:0;backface-visibility:hidden;border-radius:13px;padding:14px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.vfront{background:linear-gradient(135deg,#ffffff,#f6f4ff)}
+.vfront .w{font-size:19px;font-weight:700;color:var(--ink)}
+.vfront .ph{font-size:12px;color:var(--sub);margin-top:2px}
+.vfront .hint{font-size:11px;color:#a3a8bb;margin-top:8px}
+.vback{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;transform:rotateY(180deg)}
+.vback .pos{font-size:11px;opacity:.85}
+.vback .cn{font-size:14px;font-weight:600;margin-top:3px;line-height:1.4}
+.vback .fm{font-size:11px;opacity:.9;margin-top:7px;border-top:1px solid rgba(255,255,255,.3);padding-top:6px}
+
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f7f8ff;color:var(--indigo);font-weight:700;font-size:13px}
+tr:nth-child(even) td{background:#fbfcff}
+
+.pattern{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:11px;background:linear-gradient(135deg,#fff,#f8faff)}
+.pattern .sen{font-size:15px;font-weight:600;color:var(--ink)}
+.pattern .cn{font-size:13px;color:var(--sub);margin-top:4px}
+.pattern .pt{font-size:12px;color:var(--violet);margin-top:8px;background:#f3f0ff;display:inline-block;padding:2px 9px;border-radius:6px}
+
+.gram{border-left:3px solid var(--violet);padding:2px 0 2px 15px;margin:14px 0}
+.gram .t{font-weight:700;color:var(--violet);font-size:15px}
+.gram .d{font-size:14px;margin:5px 0}
+.tipbar{background:var(--amberbg);border:1px solid #fde68a;border-radius:10px;padding:11px 14px;font-size:13px;color:#7c5b12;margin-top:12px}
+
+/* text */
+.para{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:11px;background:#fff}
+.para .en{font-size:14.5px}
+.para .cn{font-size:13px;color:var(--sub);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.para .idx{display:inline-block;background:var(--indigo);color:#fff;font-size:11px;width:20px;height:20px;border-radius:50%;text-align:center;line-height:20px;margin-right:7px}
+.showcn{font-size:12px;color:var(--indigo);background:#eef2ff;border:0;border-radius:8px;padding:5px 11px;cursor:pointer;margin-top:8px}
+.showcn:hover{background:#e0e7ff}
+.para .cn.hide{display:none}
+.letter{background:#fffdf7;border:1px solid #fde68a;border-radius:12px;padding:16px 18px;font-size:14px;line-height:1.9}
+.letter .lbl{color:var(--amber);font-weight:700;font-size:12px}
+
+/* quiz */
+.qbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.qstat{font-size:13px;color:var(--sub)}
+.qstat b{color:var(--indigo);font-size:15px}
+.mod{font-size:13px;font-weight:700;color:var(--violet);margin:20px 0 10px;padding-bottom:6px;border-bottom:2px solid #ede9fe;display:flex;align-items:center;gap:8px}
+.mod .mk{background:var(--violet);color:#fff;font-size:11px;padding:1px 8px;border-radius:6px}
+.q{border:1px solid var(--line);border-radius:13px;padding:15px 17px;margin-bottom:12px;background:#fff;transition:.2s}
+.q.right{border-color:#a7f3d0;background:linear-gradient(135deg,#fff,#f0fdf8)}
+.q.wrong{border-color:#fecdd3;background:linear-gradient(135deg,#fff,#fff5f6)}
+.q .qt{font-size:14.5px;font-weight:600;margin-bottom:10px}
+.q .qt .no{display:inline-block;min-width:22px;height:22px;background:#eef2ff;color:var(--indigo);border-radius:6px;font-size:12px;line-height:22px;text-align:center;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{text-align:left;border:1px solid var(--line);background:#fafbff;border-radius:9px;padding:8px 13px;font-size:14px;cursor:pointer;transition:.15s;color:var(--ink)}
+.opt:hover{border-color:var(--indigo);background:#f2f4ff}
+.opt.sel{background:#eef2ff;border-color:var(--indigo);font-weight:600}
+.opt.c{background:var(--okbg)!important;border-color:var(--ok)!important;color:var(--ok)!important;font-weight:700}
+.opt.x{background:var(--nobg)!important;border-color:var(--no)!important;color:var(--no)!important;font-weight:700}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fillrow input{border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:14px;min-width:180px;flex:1;font-family:inherit}
+.fillrow input:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px #eef2ff}
+.mini{border:0;border-radius:9px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;background:var(--indigo);color:#fff}
+.mini:hover{background:#4338ca}
+.fb{font-size:13px;margin-top:10px;padding:9px 12px;border-radius:8px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.no{background:var(--nobg);color:var(--no)}
+.fb .ans{font-weight:700}
+
+/* wrong book */
+.witem{border:1px solid var(--line);border-left:4px solid var(--no);border-radius:11px;padding:13px 16px;margin-bottom:10px;background:#fff}
+.witem .qt{font-size:14px;font-weight:600}
+.witem .meta{font-size:12px;color:var(--sub);margin-top:5px}
+.witem .fb{margin-top:8px}
+.empty{text-align:center;color:var(--sub);padding:46px 10px;font-size:14px}
+.empty .big{font-size:40px;color:#c7cbe0;margin-bottom:8px}
+
+/* toast */
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:11px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:var(--shadow-h)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer{text-align:center;color:#9aa0b5;font-size:12px;padding:24px 0 34px}
+
+@media(max-width:600px){
+  .hd h1{font-size:21px}.card{padding:17px}.wrap{padding:0 14px}
+  .tab{padding:11px 12px;font-size:13px}
+}
+@media print{
+  header,nav,.showcn,.mini,.btn-ghost,#toast,.qbar{display:none!important}
+  body{background:#fff}.wrap{max-width:100%}
+  .section{display:block!important;page-break-before:always}
+  .card{box-shadow:none;border-color:#ccc}
+  .para .cn.hide{display:block}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <div>
+      <h1>Unit 3 · Shopping<small>高教版（第三版）中职英语·基础模块 1（上学期）</small></h1>
+      <div class="tagline">核心词汇 → 重点短语 → 重点句型 → 语法要点 → 课文精读 → 练习闯关 → 错题本，一站式搞定。</div>
+    </div>
+    <div class="hd-actions">
+      <div class="ring">
+        <svg width="74" height="74">
+          <circle cx="37" cy="37" r="31" stroke="rgba(255,255,255,.25)" stroke-width="7" fill="none"/>
+          <circle id="ringArc" cx="37" cy="37" r="31" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="195" stroke-dashoffset="195"/>
+        </svg>
+        <div class="pct"><div id="pctNum">0%</div><span>掌握度</span></div>
+      </div>
+      <button class="btn-ghost" onclick="resetAll()">重置进度</button>
+      <button class="btn-ghost" onclick="window.print()">打印/导出</button>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap nav-in" id="nav"></div></nav>
+
+<main class="wrap">
+  <section class="section on" id="s-overview"></section>
+  <section class="section" id="s-vocab"></section>
+  <section class="section" id="s-phrase"></section>
+  <section class="section" id="s-pattern"></section>
+  <section class="section" id="s-grammar"></section>
+  <section class="section" id="s-text"></section>
+  <section class="section" id="s-quiz"></section>
+  <section class="section" id="s-wrong"></section>
+</main>
+
+<div id="toast"></div>
+<footer>内容依据高教版《英语》基础模块 1（第三版） Unit 3 Shopping 整理 · 学习应用</footer>
+
+<script>
+/* ==================== DATA ==================== */
+const VOCAB = [{"w": "mall", "ph": "/mɔːl/", "pos": "n.", "cn": "商场", "fm": "shopping mall 大型购物中心"}, {"w": "online", "ph": "/ˌɒnˈlaɪn/", "pos": "adv./adj.", "cn": "在线（的）；联网（的）", "fm": "online shopping 网购"}, {"w": "stationery", "ph": "/ˈsteɪʃənri/", "pos": "n.", "cn": "文具", "fm": "buy stationery 买文具"}, {"w": "snack", "ph": "/snæk/", "pos": "n.", "cn": "零食", "fm": "snacks & drinks 零食和饮料"}, {"w": "sweater", "ph": "/ˈswetə(r)/", "pos": "n.", "cn": "线衣；毛衣", "fm": "a cotton sweater 棉毛衣"}, {"w": "cotton", "ph": "/ˈkɒtn/", "pos": "n.", "cn": "棉花；棉布", "fm": "100% cotton 全棉"}, {"w": "medium", "ph": "/ˈmiːdiəm/", "pos": "adj.", "cn": "中号的；五分熟的", "fm": "size M = medium 中码"}, {"w": "jeans", "ph": "/dʒiːnz/", "pos": "n.", "cn": "牛仔裤", "fm": "a pair of jeans 一条牛仔裤"}, {"w": "material", "ph": "/məˈtɪəriəl/", "pos": "n.", "cn": "材质；材料", "fm": "What material is it?"}, {"w": "size", "ph": "/saɪz/", "pos": "n.", "cn": "尺码；大小", "fm": "What size do you wear?"}, {"w": "silk", "ph": "/sɪlk/", "pos": "n.", "cn": "丝绸", "fm": "silk scarf 丝巾"}, {"w": "customer", "ph": "/ˈkʌstəmə(r)/", "pos": "n.", "cn": "顾客", "fm": "customer reviews 顾客评价"}, {"w": "style", "ph": "/staɪl/", "pos": "n.", "cn": "款式；风格", "fm": "I like the style."}, {"w": "tight", "ph": "/taɪt/", "pos": "adj.", "cn": "紧身的；紧的", "fm": "They're a bit tight."}, {"w": "fit", "ph": "/fɪt/", "pos": "v.", "cn": "（尺寸）合身；适合", "fm": "Now they fit well."}, {"w": "edition", "ph": "/ɪˈdɪʃn/", "pos": "n.", "cn": "版本", "fm": "the 5th edition 第五版"}, {"w": "bestselling", "ph": "/ˌbestˈselɪŋ/", "pos": "adj.", "cn": "畅销的", "fm": "the bestselling dictionary 畅销词典"}, {"w": "review", "ph": "/rɪˈvjuː/", "pos": "n./v.", "cn": "评价；复习", "fm": "read customer reviews 看顾客评价"}, {"w": "discount", "ph": "/ˈdɪskaʊnt/", "pos": "n.", "cn": "折扣", "fm": "25% discount 七五折"}, {"w": "include", "ph": "/ɪnˈkluːd/", "pos": "v.", "cn": "包含", "fm": "It includes useful words."}, {"w": "explain", "ph": "/ɪkˈspleɪn/", "pos": "v.", "cn": "解释", "fm": "explain words in simple English"}, {"w": "provide", "ph": "/prəˈvaɪd/", "pos": "v.", "cn": "提供", "fm": "provide example sentences 提供例句"}, {"w": "compare", "ph": "/kəmˈpeə(r)/", "pos": "v.", "cn": "比较", "fm": "compare different products 比较不同商品"}, {"w": "add", "ph": "/æd/", "pos": "v.", "cn": "增加", "fm": "add 500 new words 增加500个新词"}, {"w": "offer", "ph": "/ˈɒfə(r)/", "pos": "v.", "cn": "提供", "fm": "offer free online exercises 提供免费在线练习"}, {"w": "feature", "ph": "/ˈfiːtʃə(r)/", "pos": "n.", "cn": "特色；特征", "fm": "key features 主要特色"}, {"w": "cart", "ph": "/kɑːt/", "pos": "n.", "cn": "购物车；手推车", "fm": "Add to Cart 加入购物车"}, {"w": "rating", "ph": "/ˈreɪtɪŋ/", "pos": "n.", "cn": "评级", "fm": "customer rating 顾客评分"}, {"w": "original", "ph": "/əˈrɪdʒənl/", "pos": "adj.", "cn": "原来的；起初的", "fm": "original price 原价"}, {"w": "convenience store", "ph": "", "pos": "n.", "cn": "便利店", "fm": "buy drinks at a convenience store"}, {"w": "shop assistant", "ph": "", "pos": "n.", "cn": "商店店员", "fm": "Shop assistant: Can I help you?"}, {"w": "fitting room", "ph": "", "pos": "n.", "cn": "试衣间", "fm": "The fitting room is over there."}, {"w": "on sale", "ph": "", "pos": "短语", "cn": "打折销售；减价出售", "fm": "They're on sale. 正在打折。"}, {"w": "pay with", "ph": "", "pos": "短语", "cn": "用……支付", "fm": "Can I pay with my phone?"}, {"w": "payment code", "ph": "", "pos": "n.", "cn": "支付码", "fm": "Please show me your payment code."}];
+const PHRASES = [{"en": "I'd like…", "cn": "我想要……", "note": "购物时的礼貌表达：I'd like a pair of jeans, please."}, {"en": "Can I try it on?", "cn": "我可以试穿吗？", "note": "try on 试穿；代词放中间 try it on"}, {"en": "What size do you wear?", "cn": "您穿多大码？", "note": "回答：25. / Medium."}, {"en": "Here you are", "cn": "给你", "note": "递东西时的常用语"}, {"en": "a bit tight", "cn": "有点紧", "note": "a bit 修饰形容词，表示程度轻"}, {"en": "Do you have a larger size?", "cn": "有大一号的吗？", "note": "larger 是 large 的比较级"}, {"en": "fit well", "cn": "很合身", "note": "Now they fit well. 主语是衣物"}, {"en": "How much are they?", "cn": "多少钱？", "note": "单数用 How much is it?"}, {"en": "on sale", "cn": "打折销售", "note": "They're on sale. 注意与 for sale（代售）区分"}, {"en": "I'll take them", "cn": "我买了", "note": "决定购买时的地道表达"}, {"en": "pay with my phone", "cn": "用手机支付", "note": "Can I pay with my phone?"}, {"en": "payment code", "cn": "支付码", "note": "Please show me your payment code."}, {"en": "Add to Cart", "cn": "加入购物车", "note": "网购页面常见按钮"}, {"en": "customer rating", "cn": "顾客评分", "note": "页面上的星级评价"}, {"en": "original price", "cn": "原价", "note": "与 discount 折扣对应"}, {"en": "as many as", "cn": "多达", "note": "as many as 500 new words，后接可数名词复数"}, {"en": "compared to", "cn": "与……相比", "note": "Compared to the 4th edition, this new edition…"}, {"en": "not only… but also…", "cn": "不但……而且……", "note": "It explains words not only in Chinese but also in English."}];
+const PATTERNS = [{"en": "Shop assistant: Hello, how can I help you? — Customer: I'd like a pair of jeans, please.", "cn": "店员：您好，有什么可以帮您？——顾客：我想买一条牛仔裤。", "pt": "购物开场白与回应，please 让语气更礼貌。"}, {"en": "How about these ones? They're very popular.", "cn": "这条怎么样？非常受欢迎。", "pt": "推荐商品的常用表达。"}, {"en": "I like the style. Can I try them on?", "cn": "我喜欢这个款式，可以试穿吗？", "pt": "try them on 中代词放中间。"}, {"en": "Here you are. The fitting room is over there.", "cn": "给您，试衣间在那边。", "pt": "Here you are 递东西时用。"}, {"en": "I think they're a bit tight. Do you have a larger size?", "cn": "我觉得有点紧，有大一号的吗？", "pt": "a bit 修饰形容词；larger 比较级。"}, {"en": "Now they fit well. How much are they?", "cn": "现在很合身，多少钱？", "pt": "fit well 主语是衣物；价格用 How much。"}, {"en": "Great! I'll take them. Can I pay with my phone?", "cn": "太好了！我买了。可以手机支付吗？", "pt": "I'll take them 表示决定购买。"}, {"en": "It includes the most important and useful words in English.", "cn": "它收录了英语中最重要、最有用的单词。", "pt": "the most + 形容词，最高级。"}, {"en": "Compared to the 4th edition, this new edition adds as many as 500 new words.", "cn": "与第四版相比，新版增加了多达500个新词。", "pt": "compared to 作状语；as many as 多达。"}, {"en": "It explains words not only in Chinese but also in English.", "cn": "它不仅用中文还用英文解释单词。", "pt": "not only… but also… 并列结构。"}];
+const GRAMMAR = [{"t": "一、比较级与最高级的变化规则", "d": "单音节词一般加 <b>-er / -est</b>；以 e 结尾只加 -r / -st；重读闭音节双写末字母再加；辅音字母 + y 变 y 为 i 再加；多音节词前加 <b>more / most</b>。", "ex": [["一般加 -er/-est", "small → smaller → smallest", "cheap → cheaper → cheapest"], ["以 e 结尾", "large → larger → largest", "nice → nicer → nicest"], ["双写末字母", "big → bigger → biggest", "hot → hotter → hottest"], ["辅音 + y", "busy → busier → busiest", "happy → happier → happiest"], ["多音节词", "popular → more popular → most popular", "useful → more useful → most useful"], ["不规则变化", "good/well → better → best", "bad/badly → worse → worst；many/much → more → most"]], "tip": "多音节形容词（超过两个音节）一律用 more / most，不能加 -er / -est。"}, {"t": "二、比较级的常用句型", "d": "比较两者用<b>比较级 + than</b>；比较三者及以上用 <b>the + 最高级</b>；表示“和……一样”用 <b>as + 原级 + as</b>，“不如……”用 not as/so + 原级 + as。", "ex": [["比较级 + than", "Do you have a larger size?", "有大一点的吗"], ["比较级 + than", "Cotton clothes are usually cheaper than silk ones.", "棉质衣服通常比丝绸便宜"], ["the + 最高级", "It includes the most important and useful words.", "收录最重要有用的词"], ["the + 最高级", "Saturday is the busiest day of the week.", "周六是最忙的一天"], ["as + 原级 + as", "Type C sells as well as Type B.", "C款和B款卖得一样好"], ["not as + 原级 + as", "The new book is not as popular as her last one.", "新书不如上一本受欢迎"]], "tip": "修饰比较级可用 much / a bit / even：much cheaper（便宜得多）、a bit tight（有点紧）。"}];
+const TEXTP = [{"en": "Shop assistant: Hello, how can I help you? — Customer: I'd like a pair of jeans, please.", "cn": "店员：您好，有什么可以帮您？——顾客：我想买一条牛仔裤。"}, {"en": "Shop assistant: How about these ones? They're very popular. — Customer: I like the style. Can I try them on?", "cn": "店员：这条怎么样？很受欢迎。——顾客：我喜欢这个款式，可以试穿吗？"}, {"en": "Shop assistant: Of course. What size do you wear? — Customer: 25. — Shop assistant: Here you are. The fitting room is over there.", "cn": "店员：当然。您穿多大码？——顾客：25码。——店员：给您，试衣间在那边。"}, {"en": "Customer: I think they're a bit tight. Do you have a larger size? — Shop assistant: Yes, try this pair.", "cn": "顾客：我觉得有点紧，有大一点的吗？——店员：有的，试试这条。"}, {"en": "Customer: Now they fit well. How much are they? — Shop assistant: 170 yuan. They're on sale.", "cn": "顾客：现在很合身，多少钱？——店员：170元，正在打折。"}, {"en": "Customer: Great! I'll take them. Can I pay with my phone? — Shop assistant: Sure. Please show me your payment code.", "cn": "顾客：太好了！我买了。可以手机支付吗？——店员：当然，请出示支付码。"}, {"en": "Good Start English Dictionary 5th Edition — The Bestselling Dictionary for English Learners in China by AZ Press. Customer Rating ★★★★★ 511 Customer reviews. Price ¥93.00 [Discount: 25% before Nov. 30] [Original Price ¥124.00]", "cn": "佳启英语词典第五版——AZ出版社出版，中国英语学习者畅销词典。顾客评分五星，511条评价。价格93元，11月30日前七五折，原价124元。"}, {"en": "Key Features: It includes the most important and useful words in English; explains words in both Chinese and simple English; provides example sentences to show words in use.", "cn": "主要特色：收录英语中最重要、最有用的词汇；用中文和简明英文解释单词；提供例句展示单词用法。"}, {"en": "Compared to the 4th edition, this new edition adds as many as 500 new words; has more pictures for easier understanding; offers free online word exercises.", "cn": "与第四版相比，新版增加多达500个新词；配有更多图片便于理解；提供免费在线词汇练习。"}, {"en": "Wang Dongbin: Great dictionary. I love the example sentences the most. They show me how to use the words correctly. — Zhang Qiang: This dictionary is very useful. It explains words not only in Chinese but also in English.", "cn": "王东宾：很好的词典，我最喜欢例句，它们告诉我怎么正确使用单词。——张强：这本词典非常有用，它不仅用中文还用英文解释单词。"}];
+const ADVICE = "Customer Reviews\n\nWang Dongbin ★★★★☆\nGreat dictionary. I love the example sentences the most. They show me how to use the words correctly.\n\nGao Lulu ★★★★★\nI like this new edition. It adds more pictures for easier understanding. The online word exercises are very helpful!\n\nZhang Qiang ★★★★★\nThis dictionary is very useful. It explains words not only in Chinese but also in English. It helps me understand them better than before.";
+const EASYMIST = ["a pair of jeans / a pair of pants 作主语时谓语用单数：This pair of pants fits perfectly.", "try on 表示“试穿”，代词必须放中间：try it on，不能写 try on it。", "on sale 是“打折销售”，for sale 是“代售”，意思不同。", "比较级 + than：cheaper than；最高级前要加 the：the busiest day。", "多音节形容词用 more / most：more useful，不能写 usefuller。", "as many as + 可数名词复数：as many as 500 new words。", "How much is it? 问价格；What size do you wear? 问尺码，别答非所问。", "fit well 的主语是衣物；表示“合身”不要用 fit on。"];
+const QUIZ = [{"id": 1, "mod": "核心词汇", "type": "choice", "q": "“sweater”的意思是？", "opts": ["毛衣", "牛仔裤", "外套", "围巾"], "ans": "毛衣"}, {"id": 2, "mod": "核心词汇", "type": "choice", "q": "“cotton”的意思是？", "opts": ["棉布", "丝绸", "皮革", "羊毛"], "ans": "棉布"}, {"id": 3, "mod": "核心词汇", "type": "choice", "q": "“fitting room”的意思是？", "opts": ["试衣间", "收银台", "仓库", "休息室"], "ans": "试衣间"}, {"id": 4, "mod": "核心词汇", "type": "fill", "q": "“顾客”的英文名词是？（只填一个单词）", "ans": "customer", "accept": ["customer"]}, {"id": 5, "mod": "核心词汇", "type": "choice", "q": "“discount”的意思是？", "opts": ["折扣", "原价", "发票", "收据"], "ans": "折扣"}, {"id": 6, "mod": "核心词汇", "type": "choice", "q": "“material”在购物中指什么？", "opts": ["材质", "价格", "尺码", "颜色"], "ans": "材质"}, {"id": 7, "mod": "核心词汇", "type": "choice", "q": "“medium”作为尺码表示？", "opts": ["中号", "小号", "大号", "加大号"], "ans": "中号"}, {"id": 8, "mod": "核心词汇", "type": "fill", "q": "“比较”的英文动词是？（只填一个单词）", "ans": "compare", "accept": ["compare"]}, {"id": 9, "mod": "重点短语", "type": "choice", "q": "“on sale”的意思是？", "opts": ["打折销售", "代售", "出售一空", "清仓结束"], "ans": "打折销售"}, {"id": 10, "mod": "重点短语", "type": "choice", "q": "“try it on”的意思是？", "opts": ["试穿它", "尝试一次", "穿上外套", "试吃它"], "ans": "试穿它"}, {"id": 11, "mod": "重点短语", "type": "choice", "q": "“pay with my phone”的意思是？", "opts": ["用手机支付", "用现金支付", "用卡片支付", "打电话付款"], "ans": "用手机支付"}, {"id": 12, "mod": "重点短语", "type": "fill", "q": "“支付码”的英文是？（两个单词）", "ans": "payment code", "accept": ["payment code", "Payment code"]}, {"id": 13, "mod": "重点短语", "type": "choice", "q": "“Add to Cart”在购物网站上是？", "opts": ["加入购物车", "立即付款", "查看评价", "收藏商品"], "ans": "加入购物车"}, {"id": 14, "mod": "语法要点", "type": "fill", "q": "big 的比较级是？（只填一个单词）", "ans": "bigger", "accept": ["bigger"]}, {"id": 15, "mod": "语法要点", "type": "choice", "q": "good 的最高级是？", "opts": ["best", "better", "goodest", "well"], "ans": "best"}, {"id": 16, "mod": "语法要点", "type": "choice", "q": "This T-shirt is too big. I need a ___ size.", "opts": ["smaller", "small", "smallest", "more small"], "ans": "smaller"}, {"id": 17, "mod": "语法要点", "type": "judge", "q": "多音节形容词的比较级一般在前面加 more。", "ans": "对", "opts": ["对", "错"]}, {"id": 18, "mod": "语法要点", "type": "choice", "q": "This dictionary is ___ than that one.", "opts": ["more useful", "usefuler", "most useful", "useful"], "ans": "more useful"}, {"id": 19, "mod": "重点句型", "type": "choice", "q": "“Can I try it on?”的合适答语是？", "opts": ["Of course. The fitting room is over there.", "Yes, I can.", "No, thanks.", "It's 25."], "ans": "Of course. The fitting room is over there."}, {"id": 20, "mod": "重点句型", "type": "choice", "q": "“How much are they?”的合适回答是？", "opts": ["170 yuan. They're on sale.", "Medium, please.", "Two pairs.", "Over there."], "ans": "170 yuan. They're on sale."}, {"id": 21, "mod": "重点句型", "type": "choice", "q": "“What size do you wear?”的合适回答是？", "opts": ["25.", "170 yuan.", "Cotton.", "Blue."], "ans": "25."}, {"id": 22, "mod": "重点句型", "type": "judge", "q": "“I'll take them.”表示决定购买这些商品。", "ans": "对", "opts": ["对", "错"]}, {"id": 23, "mod": "课文理解", "type": "choice", "q": "听力材料中那件T恤衫是什么材质？", "opts": ["丝绸", "全棉", "羊毛", "皮革"], "ans": "全棉"}, {"id": 24, "mod": "课文理解", "type": "choice", "q": "听力材料中T恤衫的价格是多少？", "opts": ["99元", "170元", "124元", "93元"], "ans": "99元"}, {"id": 25, "mod": "课文理解", "type": "choice", "q": "词典的原价是多少？", "opts": ["¥93.00", "¥124.00", "¥70.00", "¥150.00"], "ans": "¥124.00"}, {"id": 26, "mod": "课文理解", "type": "judge", "q": "词典第五版比第四版少了500个新词。", "ans": "错", "opts": ["对", "错"]}, {"id": 27, "mod": "易错辨析", "type": "choice", "q": "This pair of pants ___ perfectly.", "opts": ["fit", "fits", "fitting", "fitted"], "ans": "fits"}, {"id": 28, "mod": "易错辨析", "type": "choice", "q": "The new edition adds ___ 500 new words.", "opts": ["as many as", "as much as", "as many", "so many as"], "ans": "as many as"}, {"id": 29, "mod": "易错辨析", "type": "judge", "q": "“bestselling”的意思是“畅销的”。", "ans": "对", "opts": ["对", "错"]}, {"id": 30, "mod": "易错辨析", "type": "fill", "q": "“特色；特征”的英文名词是？（只填一个单词）", "ans": "feature", "accept": ["feature"]}];
+const OVERVIEW_LEAD = "Unit 3 Shopping（购物）——描述商品特征、询问与提供购物信息、比较不同商品、读懂商品页面与评价，学会写顾客评价。";
+const QUOTE = "Buy the best, and you will be sorry only once.";
+const QUOTE_BY = "English proverb";
+const QUOTE_CN = "买最好的，你只会后悔一次。——英国谚语";
+const GOALS = ["分享理性购物的想法（share ideas on responsible shopping）", "谈论商品特征（talk about the features of a product）", "购物时询问与提供信息（ask for and give information when shopping）", "比较不同商品（compare different products）", "写顾客评价（write customer reviews）"];
+const TEXT_TITLE = "A Shopping Dialogue & A Product Page";
+const TEXT_LEAD = "课文分两部分：活动 6 的牛仔裤购物对话，以及活动 10–13 的词典商品页面和顾客评价。点击段落下方可看中文对照。";
+const WRITING_TITLE = "写一条顾客评价";
+const WRITING_LEAD = "教材活动 13 的写作任务：补全顾客评价。评价通常写“总体感受 → 最喜欢的特点 → 具体好处”。";
+const WRITING_TABLE_TITLE = "商品页面必备板块";
+const WTABLE = [["板块", "英文标题", "作用"], ["商品名称", "Product Name", "说明是什么商品"], ["顾客评分", "Customer Rating", "星级与评价数量"], ["价格折扣", "Price / Discount", "现价、折扣、原价"], ["主要特色", "Key Features", "列出卖点"], ["顾客评价", "Customer Reviews", "真实使用反馈"]];
+const WORDFAM = [["compare 比较", "comparison n. 比较；compared adj. 比较的", "compared to the 4th edition"], ["customer 顾客", "custom n. 习惯；customary adj. 习惯的", "customer reviews 顾客评价"], ["convenience 方便", "convenient adj. 方便的", "convenience store 便利店"], ["origin 起源", "original adj. 原来的；originally adv. 最初", "original price 原价"], ["feature 特色", "featured adj. 作为特色的", "key features 主要特色"], ["sell 卖", "seller n. 卖家；bestselling adj. 畅销的", "a bestselling book"]];
+const PHRASE_TIP = "购物高频句：I'd like… / Can I try it on? / How much is it? / I'll take it. 比较商品用 -er than 和 the most。";
+const GRAMMAR_LEAD = "本单元语法：形容词和副词的比较级与最高级（comparative and superlative）。教材用商品比较和购物对话来呈现。";
+/* ==================== STATE ==================== */
+const KEY="basic1_u3_app_v1";
+let state=JSON.parse(localStorage.getItem(KEY)||"{}");
+if(!state.wrong)state.wrong={};       // {qid:{count,ts}}
+if(!state.answered)state.answered={};  // {qid: true/false}
+if(!state.flipped)state.flipped={};    // {wordIdx:true}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));refreshBadge();refreshRing();}
+
+const SECTIONS=[
+  {id:"overview",name:"单元概览"},{id:"vocab",name:"核心词汇"},{id:"phrase",name:"重点短语"},
+  {id:"pattern",name:"重点句型"},{id:"grammar",name:"语法要点"},{id:"text",name:"课文精读"},
+  {id:"quiz",name:"练习闯关"},{id:"wrong",name:"错题本"}
+];
+
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),1900);}
+
+/* ==================== NAV ==================== */
+function buildNav(){
+  const nav=document.getElementById("nav");
+  nav.innerHTML=SECTIONS.map((s,i)=>`<div class="tab ${i===0?'on':''}" data-id="${s.id}" onclick="go('${s.id}')">${s.name}${s.id==='wrong'?'<span class="badge" id="badge" style="display:none">0</span>':''}</div>`).join("");
+}
+function go(id){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.id===id));
+  document.querySelectorAll(".section").forEach(s=>s.classList.toggle("on",s.id==="s-"+id));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(id==="wrong")renderWrong();
+}
+function refreshBadge(){
+  const b=document.getElementById("badge");if(!b)return;
+  const n=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).length;
+  b.style.display=n?"flex":"none";b.textContent=n;
+}
+function refreshRing(){
+  const total=QUIZ.length;
+  const done=Object.keys(state.answered).length;
+  const right=Object.values(state.answered).filter(Boolean).length;
+  const flip=Object.keys(state.flipped).length;
+  const pct=Math.round((right*0.7+Math.min(flip,VOCAB.length)*0.3)/(total*0.7+VOCAB.length*0.3)*100);
+  document.getElementById("pctNum").textContent=pct+"%";
+  document.getElementById("ringArc").style.strokeDashoffset=195-195*pct/100;
+}
+
+
+
+/* ==================== RENDER SECTIONS ==================== */
+function renderOverview(){
+  document.getElementById("s-overview").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>本单元学什么</h2>
+    <p class="lead">${OVERVIEW_LEAD}</p>
+    <div class="quote">“${QUOTE}” — ${QUOTE_BY}<br>${QUOTE_CN}</div>
+    <h3>学习目标（In this unit, you will…）</h3>
+    <div class="grid2">
+      ${GOALS.map((g,i)=>`<div class="goal"><div class="n">GOAL 0${i+1}</div><p>${g}</p></div>`).join("")}
+    </div>
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>使用说明</h2>
+    <p class="lead">按左侧顺序学，最后做练习闯关。做错的题会自动进入“错题本”，重做正确后即可移出。进度自动保存在本机。</p>
+    <p class="muted">词汇卡片点击可翻面看释义；课文段落点击“看译文”可展开中文对照；“打印/导出”可生成纸质版。</p>
+  </div>`;
+}
+function renderVocab(){
+  const cards=VOCAB.map((v,i)=>`
+    <div class="vcard ${state.flipped[i]?'flip':''}" onclick="flipCard(${i})">
+      <div class="vinner">
+        <div class="vface vfront"><div class="w en">${v.w}</div><div class="ph en">${v.ph||'&nbsp;'}</div><div class="hint">点击翻面看释义 ↻</div></div>
+        <div class="vface vback"><div class="pos">${v.pos}</div><div class="cn">${v.cn}</div><div class="fm">${v.fm||'&nbsp;'}</div></div>
+      </div>
+    </div>`).join("");
+  document.getElementById("s-vocab").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>核心词汇（${VOCAB.length} 个）</h2>
+    <p class="lead">点击卡片翻面记忆：正面单词 + 音标，背面词性 + 释义 + 词族搭配。内容严格来自教材词汇表与单元注释。</p>
+    <div class="vgrid">${cards}</div>
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>高频词族（构词记忆）</h2>
+    <table><thead><tr><th>动词 / 基础词</th><th>派生词</th><th>核心搭配</th></tr></thead><tbody>
+      ${WORDFAM.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}
+    </tbody></table>
+  </div>`;
+}
+function flipCard(i){
+  state.flipped[i]=!state.flipped[i];save();
+  const el=document.querySelectorAll(".vcard")[i];if(el)el.classList.toggle("flip",state.flipped[i]);
+}
+function renderPhrase(){
+  document.getElementById("s-phrase").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>重点短语（${PHRASES.length} 个）</h2>
+    <p class="lead">短语是完形、语法填空和写作的高频考点，注意介词搭配。</p>
+    <table><thead><tr><th style="width:32%">短语</th><th style="width:26%">释义</th><th>搭配要点 / 教材例句</th></tr></thead><tbody>
+    ${PHRASES.map(p=>`<tr><td class="en"><b>${p.en}</b></td><td>${p.cn}</td><td class="muted">${p.note}</td></tr>`).join("")}
+    </tbody></table>
+    <div class="tipbar">${PHRASE_TIP}</div>
+  </div>`;
+}
+function renderPattern(){
+  document.getElementById("s-pattern").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>重点句型（${PATTERNS.length} 句）</h2>
+    <p class="lead">全部选自教材课文与单元注释，建议背诵加粗句型，写作可直接迁移。</p>
+    ${PATTERNS.map(p=>`<div class="pattern"><div class="sen en">${p.en}</div><div class="cn">${p.cn}</div><div class="pt">${p.pt}</div></div>`).join("")}
+  </div>`;
+}
+function renderGrammar(){
+  document.getElementById("s-grammar").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>语法要点</h2>
+    <p class="lead">${GRAMMAR_LEAD}</p>
+    ${GRAMMAR.map(g=>`
+      <div class="gram"><div class="t">${g.t}</div><div class="d">${g.d}</div>
+      <table><thead><tr><th style="width:22%">类型</th><th style="width:33%">说明</th><th>例子</th></tr></thead><tbody>
+      ${g.ex.map(e=>`<tr><td>${e[0]}</td><td>${e[1]}</td><td class="en">${e[2]}</td></tr>`).join("")}
+      </tbody></table>
+      <div class="tipbar">${g.tip}</div></div>`).join("")}
+  </div>`;
+}
+function renderText(){
+  document.getElementById("s-text").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>课文精读 · ${TEXT_TITLE}</h2>
+    <p class="lead">${TEXT_LEAD}</p>
+    ${TEXTP.map((p,i)=>`<div class="para"><div class="en"><span class="idx">${i+1}</span>${p.en}</div><div class="cn hide">${p.cn}</div><button class="showcn" onclick="toggleCn(this)">看译文</button></div>`).join("")}
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>写作范文 · ${WRITING_TITLE}</h2>
+    <p class="lead">${WRITING_LEAD}</p>
+    <div class="letter en">${ADVICE.replace(/\n/g,"<br>")}</div>
+    <h3>${WRITING_TABLE_TITLE}</h3>
+    <table><thead><tr>${WTABLE[0].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>
+    ${WTABLE.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}
+    </tbody></table>
+    <h3>考前必看 · 易错点清单</h3>
+    ${EASYMIST.map((m,i)=>`<div style="font-size:14px;padding:4px 0"><span class="chip o">${i+1}</span>${m}</div>`).join("")}
+  </div>`;
+}
+function toggleCn(btn){
+  const cn=btn.previousElementSibling;cn.classList.toggle("hide");
+  btn.textContent=cn.classList.contains("hide")?"看译文":"收起译文";
+}
+
+/* ==================== QUIZ ==================== */
+function renderQuiz(){
+  const mods=[...new Set(QUIZ.map(q=>q.mod))];
+  let html=`
+  <div class="card">
+    <div class="qbar">
+      <div><h2 style="display:inline"><span class="bar" style="display:inline-block;vertical-align:middle"></span> 练习闯关</h2></div>
+      <div class="qstat">已答 <b id="qDone">0</b> / ${QUIZ.length} 题 · 正确 <b id="qRight">0</b> 题 · 错题本 <b id="qWrong">0</b> 题</div>
+    </div>
+    <p class="lead">共 ${QUIZ.length} 题，含选择、填空、判断。填空答案都很短（多为单词或短语）；做错的题会自动进错题本。</p>
+  </div>`;
+  mods.forEach(m=>{
+    html+=`<div class="mod"><span class="mk">${m}</span></div>`;
+    QUIZ.filter(q=>q.mod===m).forEach(q=>{html+=qHtml(q);});
+  });
+  document.getElementById("s-quiz").innerHTML=html;
+  updateQuizStat();
+}
+function qHtml(q){
+  let body="";
+  if(q.type==="choice"||q.type==="judge"){
+    body=`<div class="opts">${q.opts.map(o=>`<button class="opt" data-q="${q.id}" data-v="${o.replace(/"/g,'&quot;')}" onclick="pick(this,${q.id})">${o}</button>`).join("")}</div>`;
+  }else{
+    body=`<div class="fillrow"><input type="text" id="in${q.id}" placeholder="在此输入答案" onkeydown="if(event.key==='Enter')submitFill(${q.id})"><button class="mini" onclick="submitFill(${q.id})">确定</button></div>`;
+  }
+  return `<div class="q" id="q${q.id}"><div class="qt"><span class="no">${q.id}</span>${q.q}</div>${body}<div class="fb" id="fb${q.id}"></div></div>`;
+}
+function norm(s){return String(s).trim().toLowerCase().replace(/[\s，。！？、；：""''（）]/g,"").replace(/[，,]$/,"");}
+function judge(qid,val){
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=q.type==="fill"?(q.accept||[q.ans]).some(a=>norm(a)===norm(val)):norm(val)===norm(q.ans);
+  state.answered[qid]=ok;
+  if(!ok){state.wrong[qid]={count:(state.wrong[qid]?state.wrong[qid].count:0)+1,ts:Date.now()};}
+  else{delete state.wrong[qid];}
+  save();
+  const box=document.getElementById("q"+qid);box.classList.remove("right","wrong");box.classList.add(ok?"right":"wrong");
+  const fb=document.getElementById("fb"+qid);
+  fb.className="fb show "+(ok?"ok":"no");
+  fb.innerHTML=ok?"回答正确！":`正确答案：<span class="ans">${q.ans}</span>${q.type==="fill"?'（你的答案：'+val+'）':''}`;
+  updateQuizStat();
+  return ok;
+}
+function pick(btn,qid){
+  const q=document.getElementById("q"+qid);
+  if(q.dataset.done==="1")return;
+  q.querySelectorAll(".opt").forEach(b=>b.classList.remove("sel"));btn.classList.add("sel");
+  q.dataset.done="1";
+  judge(qid,btn.dataset.v);
+  // 标记正确选项
+  const quiz=QUIZ.find(x=>x.id===qid);
+  q.querySelectorAll(".opt").forEach(b=>{if(norm(b.dataset.v)===norm(quiz.ans))b.classList.add("c");else if(b===btn)b.classList.add("x");});
+}
+function submitFill(qid){
+  const q=document.getElementById("q"+qid);
+  if(q.dataset.done==="1")return;
+  const inp=document.getElementById("in"+qid);const v=inp.value.trim();
+  if(!v){toast("请先输入答案");return;}
+  q.dataset.done="1";inp.disabled=true;
+  judge(qid,v);
+}
+function updateQuizStat(){
+  const d=Object.keys(state.answered).length;
+  const r=Object.values(state.answered).filter(Boolean).length;
+  const w=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).length;
+  const a=document.getElementById("qDone"),b=document.getElementById("qRight"),c=document.getElementById("qWrong");
+  if(a)a.textContent=d;if(b)b.textContent=r;if(c)c.textContent=w;
+}
+
+/* ==================== WRONG BOOK ==================== */
+function renderWrong(){
+  const ids=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).map(Number);
+  const el=document.getElementById("s-wrong");
+  if(!ids.length){el.innerHTML=`<div class="card"><div class="empty"><div class="big">◎</div>错题本还是空的，先去做练习闯关吧。</div></div>`;return;}
+  el.innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>错题本（${ids.length} 题）</h2>
+    <p class="lead">这些题之前做错了。重做正确后会自动从错题本移出。答错次数越多，越要重点复习。</p>
+    ${ids.map(id=>{
+      const q=QUIZ.find(x=>x.id===id);
+      let input="";
+      if(q.type==="choice"||q.type==="judge"){
+        input=`<div class="opts">${q.opts.map(o=>`<button class="opt" onclick="redoPick(this,${q.id},'${o.replace(/'/g,"\\'")}')">${o}</button>`).join("")}</div>`;
+      }else{
+        input=`<div class="fillrow"><input type="text" id="rw${q.id}" placeholder="输入答案"><button class="mini" onclick="redoFill(${q.id})">确定</button></div>`;
+      }
+      return `<div class="witem" id="w${q.id}"><div class="qt"><span class="chip r">错 ${state.wrong[id].count} 次</span> ${q.q}</div><div class="meta">模块：${q.mod}</div>${input}<div class="fb" id="wfb${q.id}"></div></div>`;
+    }).join("")}
+  </div>`;
+}
+function redoPick(btn,qid,val){
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=norm(val)===norm(q.ans);
+  const fb=document.getElementById("wfb"+qid);fb.className="fb show "+(ok?"ok":"no");
+  if(ok){fb.innerHTML="重做正确，已移出错题本！";state.answered[qid]=true;delete state.wrong[qid];save();setTimeout(renderWrong,900);}
+  else{fb.innerHTML="还不对，再想想。正确答案："+q.ans;state.wrong[qid].count++;save();}
+}
+function redoFill(qid){
+  const inp=document.getElementById("rw"+qid);const v=inp.value.trim();
+  if(!v){toast("请先输入答案");return;}
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=(q.accept||[q.ans]).some(a=>norm(a)===norm(v));
+  const fb=document.getElementById("wfb"+qid);fb.className="fb show "+(ok?"ok":"no");
+  if(ok){fb.innerHTML="重做正确，已移出错题本！";state.answered[qid]=true;delete state.wrong[qid];save();setTimeout(renderWrong,900);}
+  else{fb.innerHTML="还不对，再想想。正确答案："+q.ans;state.wrong[qid].count++;save();}
+}
+
+/* ==================== RESET ==================== */
+function resetAll(){
+  if(!confirm("确定要清空所有学习进度、答题记录和错题本吗？此操作不可恢复。"))return;
+  state={wrong:{},answered:{},flipped:{}};save();
+  renderVocab();renderQuiz();renderWrong();updateQuizStat();
+  toast("进度已重置");
+}
+
+/* ==================== INIT ==================== */
+buildNav();
+renderOverview();renderVocab();renderPhrase();renderPattern();renderGrammar();renderText();renderQuiz();
+refreshBadge();refreshRing();
+</script>
+</body>
+</html>
