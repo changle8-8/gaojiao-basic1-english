@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高教版基础模块1 · 核心词汇点读（Unit 1–3）</title>
+<style>
+:root{
+  --indigo:#4f46e5; --violet:#7c3aed; --pink:#db2777;
+  --ink:#1e2233; --sub:#5b6478; --line:#e7e9f3;
+  --bg:#f4f6fd; --card:#ffffff;
+  --ok:#059669; --okbg:#ecfdf5; --no:#e11d48; --nobg:#fff1f2;
+  --amber:#d97706; --amberbg:#fffbeb;
+  --shadow:0 6px 22px rgba(79,70,229,.08),0 1px 3px rgba(0,0,0,.04);
+  --shadow-h:0 12px 34px rgba(79,70,229,.16),0 2px 6px rgba(0,0,0,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Segoe UI",Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.7;
+  background-image:radial-gradient(circle at 12% -5%,#e9e6ff 0,transparent 32%),radial-gradient(circle at 92% 0%,#e3f0ff 0,transparent 28%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{
+  background:linear-gradient(120deg,#4f46e5,#7c3aed 55%,#a21caf);
+  color:#fff;padding:30px 0 26px;position:relative;overflow:hidden;
+}
+header::after{content:"";position:absolute;right:-60px;top:-70px;width:260px;height:260px;border:36px solid rgba(255,255,255,.10);border-radius:50%}
+header::before{content:"";position:absolute;left:-40px;bottom:-90px;width:200px;height:200px;border:28px solid rgba(255,255,255,.08);border-radius:50%}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;z-index:1;flex-wrap:wrap}
+.hd h1{font-size:25px;letter-spacing:.5px;line-height:1.3}
+.hd h1 small{display:block;font-size:14px;font-weight:400;opacity:.9;margin-top:5px}
+.tagline{margin-top:12px;font-size:14px;opacity:.95;max-width:660px;position:relative;z-index:1}
+.hd-actions{display:flex;align-items:center;gap:14px}
+.ring{position:relative;width:74px;height:74px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;font-weight:700;line-height:1}
+.ring .pct span{font-size:9px;font-weight:400;opacity:.85;margin-top:3px}
+.btn-ghost{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;padding:8px 14px;border-radius:10px;font-size:13px;cursor:pointer;transition:.2s}
+.btn-ghost:hover{background:rgba(255,255,255,.28)}
+main{padding:24px 0 70px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px;margin-bottom:18px}
+
+.unitbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 20px;font-size:14px;cursor:pointer;font-weight:600;color:var(--sub);transition:.18s}
+.pill:hover{border-color:var(--indigo);color:var(--indigo)}
+.pill.on{background:linear-gradient(120deg,var(--indigo),var(--violet));color:#fff;border-color:transparent;box-shadow:var(--shadow)}
+.pill .cnt{font-size:12px;opacity:.85;margin-left:6px}
+
+.toolbar{display:flex;gap:11px;flex-wrap:wrap;align-items:center}
+.toolbar .grow{flex:1;min-width:190px}
+.search{border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-size:14px;width:100%;font-family:inherit}
+.search:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px #eef2ff}
+.act{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-size:13px;cursor:pointer;font-weight:600;color:var(--ink);transition:.15s;white-space:nowrap}
+.act:hover{border-color:var(--indigo);color:var(--indigo)}
+.act.primary{background:var(--indigo);color:#fff;border-color:transparent}
+.act.primary:hover{background:#4338ca}
+select.act{padding:9px 10px}
+.hintline{font-size:12.5px;color:var(--sub);margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.hintline b{color:var(--indigo)}
+
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(218px,1fr));gap:13px;margin-top:4px}
+.vcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;cursor:pointer;box-shadow:var(--shadow);transition:.18s;min-height:160px}
+.vcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-h);border-color:#c7d2fe}
+.vcard.done{background:linear-gradient(135deg,#fff,#f0fdf8);border-color:#a7f3d0}
+.vcard.speaking{border-color:var(--indigo);box-shadow:0 0 0 3px #c7d2fe,var(--shadow-h);animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.025)}100%{transform:scale(1)}}
+.vcard .spk{position:absolute;top:12px;right:12px;width:34px;height:34px;border:0;border-radius:50%;background:#eef2ff;font-size:17px;cursor:pointer;transition:.15s;line-height:34px;text-align:center}
+.vcard .spk:hover{background:var(--indigo);transform:scale(1.08)}
+.vcard .w{font-size:20px;font-weight:700;color:var(--ink);padding-right:42px;word-break:break-word;font-family:"Segoe UI",Arial,sans-serif}
+.vcard .ph{font-size:12px;color:var(--sub);margin-top:3px;font-family:"Segoe UI",Arial,sans-serif}
+.vcard .ph .pos{background:#f3f0ff;color:var(--violet);border-radius:5px;padding:0 6px;margin-left:4px;font-size:11px}
+.vcard .cn{font-size:14px;color:var(--ink);margin-top:9px;font-weight:600}
+.vcard .cn.hide{color:transparent;background:#eef2ff;border-radius:5px;user-select:none}
+.vcard .fm{font-size:11.5px;color:var(--sub);margin-top:8px;line-height:1.5;border-top:1px dashed var(--line);padding-top:7px;font-family:"Segoe UI",Arial,sans-serif}
+.vcard .master{margin-top:11px;border:1px solid var(--line);background:#fafbff;border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer;color:var(--sub)}
+.vcard .master.on{background:var(--okbg);border-color:#a7f3d0;color:var(--ok);font-weight:700}
+.empty{text-align:center;color:var(--sub);padding:46px 10px;font-size:14px}
+
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:11px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:var(--shadow-h)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:var(--sub);font-size:12px;padding:24px 20px 40px}
+@media(max-width:560px){.hd h1{font-size:21px}.vgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hd">
+      <div>
+        <h1>核心词汇点读<small>高教版（第三版）中职英语 · 基础模块 1（Unit 1–3）</small></h1>
+      </div>
+      <div class="hd-actions">
+        <div class="ring">
+          <svg width="74" height="74"><circle cx="37" cy="37" r="32" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="6"/>
+          <circle id="ringArc" cx="37" cy="37" r="32" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 201"/></svg>
+          <div class="pct"><div id="ringNum">0%</div><span id="ringSub">0/98</span></div>
+        </div>
+        <button class="btn-ghost" onclick="resetAll()">重置进度</button>
+      </div>
+    </div>
+    <div class="tagline">点单词或点 🔊 听发音 · 可整单元连读 · 会读的卡片点「已掌握」· 进度自动保存在本机</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="unitbar" id="unitbar"></div>
+
+  <div class="card">
+    <div class="toolbar">
+      <button class="act primary" id="btnPlayAll" onclick="togglePlayAll()">▶ 连读本单元</button>
+      <select class="act" id="speed" onchange="setSpeed(this.value)" title="朗读语速">
+        <option value="0.8">语速 0.8×</option>
+        <option value="1">语速 1.0×</option>
+        <option value="1.25">语速 1.25×</option>
+      </select>
+      <button class="act" id="btnCn" onclick="toggleCn()">🙈 隐藏中文</button>
+      <div class="grow"><input class="search" id="search" placeholder="🔍 搜索单词或中文…" oninput="setFilter(this.value)"></div>
+    </div>
+    <div class="hintline" id="hintline"></div>
+  </div>
+
+  <div class="vgrid" id="grid"></div>
+</main>
+
+<footer>内容依据高教版（第三版）中职英语 · 基础模块 1 Unit 1–3 整理 · 发音由有道词典 / 浏览器语音提供 · 供课堂点读与自主跟读使用</footer>
+<div id="toast"></div>
+
+<script>
+const UNITS = [
+{"n":1,"en":"Personal and Family Life","cn":"个人与家庭生活","words":[
+  {"w": "family", "ph": "/ˈfæməli/", "pos": "n.", "cn": "家庭", "fm": "family name 姓"},
+  {"w": "delivery", "ph": "/dɪˈlɪvəri/", "pos": "n.", "cn": "递送；送货", "fm": "delivery person 快递员"},
+  {"w": "firefighter", "ph": "/ˈfaɪəfaɪtə(r)/", "pos": "n.", "cn": "消防队员", "fm": "fire + fighter 消防员"},
+  {"w": "mean", "ph": "/miːn/", "pos": "v.", "cn": "意思是；意味着", "fm": "My given name Ming means brightness."},
+  {"w": "vocational", "ph": "/vəʊˈkeɪʃənl/", "pos": "adj.", "cn": "职业的", "fm": "vocational high school 职业学校"},
+  {"w": "photo", "ph": "/ˈfəʊtəʊ/", "pos": "n.", "cn": "照片", "fm": "an old photo of his family 一张旧全家照"},
+  {"w": "manager", "ph": "/ˈmænɪdʒə(r)/", "pos": "n.", "cn": "经理", "fm": "manage v. 管理"},
+  {"w": "manage", "ph": "/ˈmænɪdʒ/", "pos": "v.", "cn": "管理", "fm": "He manages a department."},
+  {"w": "department", "ph": "/dɪˈpɑːtmənt/", "pos": "n.", "cn": "部门", "fm": "Sales Department 销售部"},
+  {"w": "technician", "ph": "/tekˈnɪʃn/", "pos": "n.", "cn": "技术员；技师", "fm": "build machines 制造机器"},
+  {"w": "energetic", "ph": "/ˌenəˈdʒetɪk/", "pos": "adj.", "cn": "精力充沛的", "fm": "energy n. 能量；They go jogging every evening."},
+  {"w": "introduce", "ph": "/ˌɪntrəˈdjuːs/", "pos": "v.", "cn": "介绍", "fm": "introduction n. 介绍"},
+  {"w": "parent", "ph": "/ˈpeərənt/", "pos": "n.", "cn": "母亲或父亲", "fm": "parents n. 父母"},
+  {"w": "strict", "ph": "/strɪkt/", "pos": "adj.", "cn": "严格的", "fm": "be strict with 对人严格；be strict about 对事严格"},
+  {"w": "especially", "ph": "/ɪˈspeʃəli/", "pos": "adv.", "cn": "尤其是", "fm": "especially about our studies 尤其在学习上"},
+  {"w": "nearby", "ph": "/ˌnɪəˈbaɪ/", "pos": "adv./adj.", "cn": "在附近；附近的", "fm": "Our grandparents live nearby."},
+  {"w": "cook", "ph": "/kʊk/", "pos": "v./n.", "cn": "烹饪；厨师", "fm": "cook a big meal 做一顿大餐"},
+  {"w": "plan", "ph": "/plæn/", "pos": "v./n.", "cn": "计划", "fm": "plan to do sth 计划做某事"},
+  {"w": "pet", "ph": "/pet/", "pos": "n.", "cn": "宠物", "fm": "pet puppy 宠物小狗"},
+  {"w": "puppy", "ph": "/ˈpʌpi/", "pos": "n.", "cn": "小狗", "fm": "a pet puppy 一只宠物小狗"},
+  {"w": "jog", "ph": "/dʒɒɡ/", "pos": "v.", "cn": "慢跑", "fm": "go jogging 去慢跑"},
+  {"w": "alone", "ph": "/əˈləʊn/", "pos": "adv./adj.", "cn": "独自", "fm": "My grandmother lives alone."},
+  {"w": "handmade", "ph": "/ˌhændˈmeɪd/", "pos": "adj.", "cn": "手工制作的", "fm": "a handmade gift 一份手工礼物"},
+  {"w": "gift", "ph": "/ɡɪft/", "pos": "n.", "cn": "礼物", "fm": "give her a gift 给她一份礼物"},
+  {"w": "visit", "ph": "/ˈvɪzɪt/", "pos": "v.", "cn": "拜访；参观", "fm": "visit our grandmother 看望祖母"},
+  {"w": "flight attendant", "ph": "", "pos": "n.", "cn": "空乘人员", "fm": "I'm a flight attendant."},
+  {"w": "high school", "ph": "", "pos": "n.", "cn": "高中", "fm": "at Star Vocational High School"},
+  {"w": "by the way", "ph": "", "pos": "短语", "cn": "顺便提一下", "fm": "By the way, Yanqing is my given name."},
+  {"w": "take care of", "ph": "", "pos": "短语", "cn": "照顾", "fm": "She takes care of her patients."},
+  {"w": "be strict with", "ph": "", "pos": "短语", "cn": "对……（人）严格", "fm": "My dad is strict with me."},
+  {"w": "be strict about", "ph": "", "pos": "短语", "cn": "对……（事物）严格", "fm": "strict about our studies"},
+  {"w": "Chongyang Festival", "ph": "", "pos": "n.", "cn": "重阳节", "fm": "cook a big meal on that day"},
+]},
+{"n":2,"en":"Transportation","cn":"交通","words":[
+  {"w": "transportation", "ph": "/ˌtrænspɔːˈteɪʃn/", "pos": "n.", "cn": "交通；交通工具", "fm": "green transportation 绿色交通"},
+  {"w": "green", "ph": "/ɡriːn/", "pos": "adj.", "cn": "绿色的；环保的", "fm": "green travel 绿色出行"},
+  {"w": "subway", "ph": "/ˈsʌbweɪ/", "pos": "n.", "cn": "地铁", "fm": "take the subway 坐地铁"},
+  {"w": "taxi", "ph": "/ˈtæksi/", "pos": "n.", "cn": "出租车", "fm": "take a taxi 打车"},
+  {"w": "e-bike", "ph": "/ˈiː baɪk/", "pos": "n.", "cn": "电动自行车", "fm": "electric bike 的缩写"},
+  {"w": "library", "ph": "/ˈlaɪbrəri/", "pos": "n.", "cn": "图书馆", "fm": "go to the library 去图书馆"},
+  {"w": "gym", "ph": "/dʒɪm/", "pos": "n.", "cn": "体育馆；健身房", "fm": "school gym 学校体育馆"},
+  {"w": "visitor", "ph": "/ˈvɪzɪtə(r)/", "pos": "n.", "cn": "游客", "fm": "visit v. 拜访；参观"},
+  {"w": "line", "ph": "/laɪn/", "pos": "n.", "cn": "（交通）线路；线条", "fm": "the right bus line 正确的公交线路"},
+  {"w": "direction", "ph": "/dəˈrekʃn/", "pos": "n.", "cn": "方向", "fm": "in the wrong direction 坐反方向"},
+  {"w": "stop", "ph": "/stɒp/", "pos": "n./v.", "cn": "车站；停止", "fm": "get off at the next stop 下一站下车"},
+  {"w": "station", "ph": "/ˈsteɪʃn/", "pos": "n.", "cn": "车站；站", "fm": "subway station 地铁站"},
+  {"w": "instead", "ph": "/ɪnˈsted/", "pos": "adv.", "cn": "代替；反而", "fm": "Can I take a taxi instead?"},
+  {"w": "convenient", "ph": "/kənˈviːniənt/", "pos": "adj.", "cn": "方便的", "fm": "fast and convenient 又快又方便"},
+  {"w": "hotel", "ph": "/həʊˈtel/", "pos": "n.", "cn": "宾馆；旅社", "fm": "get to the hotel 到达酒店"},
+  {"w": "address", "ph": "/əˈdres/", "pos": "n.", "cn": "地址", "fm": "Our address: 30 Yingchuan Road."},
+  {"w": "district", "ph": "/ˈdɪstrɪkt/", "pos": "n.", "cn": "区", "fm": "Wenhua District 文华区"},
+  {"w": "airport", "ph": "/ˈeəpɔːt/", "pos": "n.", "cn": "机场", "fm": "from the airport 从机场"},
+  {"w": "terminal", "ph": "/ˈtɜːmɪnl/", "pos": "n.", "cn": "航站楼", "fm": "Terminal 1 Station 一号航站楼站"},
+  {"w": "express", "ph": "/ɪkˈspres/", "pos": "n.", "cn": "快线", "fm": "Airport Express 机场快线"},
+  {"w": "change", "ph": "/tʃeɪndʒ/", "pos": "v.", "cn": "换乘；改变", "fm": "change to Subway Line 2 换乘地铁2号线"},
+  {"w": "exit", "ph": "/ˈeksɪt/", "pos": "n.", "cn": "出口", "fm": "take Exit B 从B口出"},
+  {"w": "near", "ph": "/nɪə(r)/", "pos": "prep.", "cn": "临近", "fm": "near the East Exit 东出口附近"},
+  {"w": "cost", "ph": "/kɒst/", "pos": "n./v.", "cn": "费用；花费", "fm": "Cost: Free for hotel guests."},
+  {"w": "shared bike", "ph": "", "pos": "n.", "cn": "共享单车", "fm": "ride a shared bike 骑共享单车"},
+  {"w": "get to", "ph": "", "pos": "短语", "cn": "到达", "fm": "How can I get to the hotel?"},
+  {"w": "Summer Palace", "ph": "", "pos": "n.", "cn": "颐和园", "fm": "I want to go to the Summer Palace."},
+  {"w": "worry about", "ph": "", "pos": "短语", "cn": "对……担心", "fm": "Don't worry about it."},
+  {"w": "get on / off", "ph": "", "pos": "短语", "cn": "上车 / 下车", "fm": "get off at the next stop"},
+  {"w": "rush hour", "ph": "", "pos": "n.", "cn": "高峰期", "fm": "It's rush hour right now."},
+  {"w": "shuttle bus", "ph": "", "pos": "n.", "cn": "班车", "fm": "Take Shuttle Bus Line 6."},
+]},
+{"n":3,"en":"Shopping","cn":"购物","words":[
+  {"w": "mall", "ph": "/mɔːl/", "pos": "n.", "cn": "商场", "fm": "shopping mall 大型购物中心"},
+  {"w": "online", "ph": "/ˌɒnˈlaɪn/", "pos": "adv./adj.", "cn": "在线（的）；联网（的）", "fm": "online shopping 网购"},
+  {"w": "stationery", "ph": "/ˈsteɪʃənri/", "pos": "n.", "cn": "文具", "fm": "buy stationery 买文具"},
+  {"w": "snack", "ph": "/snæk/", "pos": "n.", "cn": "零食", "fm": "snacks & drinks 零食和饮料"},
+  {"w": "sweater", "ph": "/ˈswetə(r)/", "pos": "n.", "cn": "线衣；毛衣", "fm": "a cotton sweater 棉毛衣"},
+  {"w": "cotton", "ph": "/ˈkɒtn/", "pos": "n.", "cn": "棉花；棉布", "fm": "100% cotton 全棉"},
+  {"w": "medium", "ph": "/ˈmiːdiəm/", "pos": "adj.", "cn": "中号的；五分熟的", "fm": "size M = medium 中码"},
+  {"w": "jeans", "ph": "/dʒiːnz/", "pos": "n.", "cn": "牛仔裤", "fm": "a pair of jeans 一条牛仔裤"},
+  {"w": "material", "ph": "/məˈtɪəriəl/", "pos": "n.", "cn": "材质；材料", "fm": "What material is it?"},
+  {"w": "size", "ph": "/saɪz/", "pos": "n.", "cn": "尺码；大小", "fm": "What size do you wear?"},
+  {"w": "silk", "ph": "/sɪlk/", "pos": "n.", "cn": "丝绸", "fm": "silk scarf 丝巾"},
+  {"w": "customer", "ph": "/ˈkʌstəmə(r)/", "pos": "n.", "cn": "顾客", "fm": "customer reviews 顾客评价"},
+  {"w": "style", "ph": "/staɪl/", "pos": "n.", "cn": "款式；风格", "fm": "I like the style."},
+  {"w": "tight", "ph": "/taɪt/", "pos": "adj.", "cn": "紧身的；紧的", "fm": "They're a bit tight."},
+  {"w": "fit", "ph": "/fɪt/", "pos": "v.", "cn": "（尺寸）合身；适合", "fm": "Now they fit well."},
+  {"w": "edition", "ph": "/ɪˈdɪʃn/", "pos": "n.", "cn": "版本", "fm": "the 5th edition 第五版"},
+  {"w": "bestselling", "ph": "/ˌbestˈselɪŋ/", "pos": "adj.", "cn": "畅销的", "fm": "the bestselling dictionary 畅销词典"},
+  {"w": "review", "ph": "/rɪˈvjuː/", "pos": "n./v.", "cn": "评价；复习", "fm": "read customer reviews 看顾客评价"},
+  {"w": "discount", "ph": "/ˈdɪskaʊnt/", "pos": "n.", "cn": "折扣", "fm": "25% discount 七五折"},
+  {"w": "include", "ph": "/ɪnˈkluːd/", "pos": "v.", "cn": "包含", "fm": "It includes useful words."},
+  {"w": "explain", "ph": "/ɪkˈspleɪn/", "pos": "v.", "cn": "解释", "fm": "explain words in simple English"},
+  {"w": "provide", "ph": "/prəˈvaɪd/", "pos": "v.", "cn": "提供", "fm": "provide example sentences 提供例句"},
+  {"w": "compare", "ph": "/kəmˈpeə(r)/", "pos": "v.", "cn": "比较", "fm": "compare different products 比较不同商品"},
+  {"w": "add", "ph": "/æd/", "pos": "v.", "cn": "增加", "fm": "add 500 new words 增加500个新词"},
+  {"w": "offer", "ph": "/ˈɒfə(r)/", "pos": "v.", "cn": "提供", "fm": "offer free online exercises 提供免费在线练习"},
+  {"w": "feature", "ph": "/ˈfiːtʃə(r)/", "pos": "n.", "cn": "特色；特征", "fm": "key features 主要特色"},
+  {"w": "cart", "ph": "/kɑːt/", "pos": "n.", "cn": "购物车；手推车", "fm": "Add to Cart 加入购物车"},
+  {"w": "rating", "ph": "/ˈreɪtɪŋ/", "pos": "n.", "cn": "评级", "fm": "customer rating 顾客评分"},
+  {"w": "original", "ph": "/əˈrɪdʒənl/", "pos": "adj.", "cn": "原来的；起初的", "fm": "original price 原价"},
+  {"w": "convenience store", "ph": "", "pos": "n.", "cn": "便利店", "fm": "buy drinks at a convenience store"},
+  {"w": "shop assistant", "ph": "", "pos": "n.", "cn": "商店店员", "fm": "Shop assistant: Can I help you?"},
+  {"w": "fitting room", "ph": "", "pos": "n.", "cn": "试衣间", "fm": "The fitting room is over there."},
+  {"w": "on sale", "ph": "", "pos": "短语", "cn": "打折销售；减价出售", "fm": "They're on sale. 正在打折。"},
+  {"w": "pay with", "ph": "", "pos": "短语", "cn": "用……支付", "fm": "Can I pay with my phone?"},
+  {"w": "payment code", "ph": "", "pos": "n.", "cn": "支付码", "fm": "Please show me your payment code."},
+]},
+];
+/* ==================== STATE ==================== */
+const KEY = 'basic1_pointread_v1';
+const TOTAL = UNITS.reduce((s,u)=>s+u.words.length,0);
+let state;
+try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){ state = {}; }
+state.cur = state.cur || 0;
+state.mastered = state.mastered || {};
+state.speed = state.speed || 1;
+if (state.showCn === undefined) state.showCn = true;
+state.filter = state.filter || '';
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function keyOf(u,i){ return u + '-' + i; }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ==================== AUDIO (Youdao primary + TTS fallback) ==================== */
+const audio = new Audio();
+let speakingKey = null;
+let playing = false;
+let playSeq = [];
+let playPos = 0;
+let fallbackTimer = null;
+
+function clearFallback(){ if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer=null; } }
+
+function ttsSpeak(text){
+  if(!('speechSynthesis' in window)){ finishOne(); return; }
+  try{ speechSynthesis.cancel(); }catch(e){}
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = state.speed; u.pitch = 1;
+  let ended = false;
+  u.onend = ()=>{ if(ended) return; ended=true; finishOne(); };
+  u.onerror = ()=>{ if(ended) return; ended=true; finishOne(); };
+  try{ speechSynthesis.speak(u); }catch(e){ finishOne(); }
+  fallbackTimer = setTimeout(()=>{ if(!ended){ ended=true; finishOne(); } }, 4000);
+}
+
+function speakText(text){
+  clearFallback();
+  try{ audio.pause(); }catch(e){}
+  const url = 'https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(text) + '&type=2';
+  let started = false;
+  audio.onplaying = ()=>{ started = true; };
+  audio.onended = ()=>{ finishOne(); };
+  audio.onerror = ()=>{ ttsSpeak(text); };
+  audio.src = url;
+  try{ audio.playbackRate = state.speed; }catch(e){}
+  const p = audio.play();
+  if(p && typeof p.catch === 'function'){
+    p.catch(()=>{ ttsSpeak(text); });
+  }
+  fallbackTimer = setTimeout(()=>{ if(!started) ttsSpeak(text); }, 2500);
+}
+
+function finishOne(){
+  clearFallback();
+  if(playing){ playPos++; if(playPos >= playSeq.length){ stopAll(); toast('✅ 本单元连读完成'); return; } setTimeout(nextSeq, 260); }
+  else { clearHighlight(); }
+}
+
+function speakKey(key){
+  const parts = key.split('-'); const u = +parts[0], i = +parts[1];
+  const text = UNITS[u].words[i].w;
+  highlight(key);
+  speakText(text);
+}
+
+function highlight(key){
+  document.querySelectorAll('.vcard.speaking').forEach(el=>el.classList.remove('speaking'));
+  speakingKey = key;
+  if(!key) return;
+  const el = document.getElementById('card-' + key);
+  if(el){
+    el.classList.add('speaking');
+    el.scrollIntoView({block:'center', behavior:'smooth'});
+  }
+}
+function clearHighlight(){
+  document.querySelectorAll('.vcard.speaking').forEach(el=>el.classList.remove('speaking'));
+  speakingKey = null;
+}
+
+/* ==================== PLAY ALL ==================== */
+function togglePlayAll(){ playing ? stopAll() : playAll(); }
+function playAll(){
+  const list = filteredWords(state.cur);
+  if(!list.length){ toast('没有可朗读的单词'); return; }
+  playSeq = list.map(w=>keyOf(state.cur, w._i));
+  playPos = 0; playing = true;
+  document.getElementById('btnPlayAll').textContent = '⏸ 停止连读';
+  toast('▶ 开始连读本单元（' + playSeq.length + ' 词）');
+  nextSeq();
+}
+function nextSeq(){ if(!playing) return; speakKey(playSeq[playPos]); }
+function stopAll(){
+  playing = false; playPos = 0;
+  try{ audio.pause(); }catch(e){}
+  try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){}
+  clearFallback();
+  document.getElementById('btnPlayAll').textContent = '▶ 连读本单元';
+  clearHighlight();
+}
+
+/* ==================== RENDER ==================== */
+function filteredWords(u){
+  const f = state.filter.trim().toLowerCase();
+  const out = [];
+  UNITS[u].words.forEach((w,i)=>{
+    if(!f || w.w.toLowerCase().indexOf(f) >= 0 || w.cn.indexOf(f) >= 0){
+      out.push(Object.assign({_i:i}, w));
+    }
+  });
+  return out;
+}
+
+function buildUnitTabs(){
+  document.getElementById('unitbar').innerHTML = UNITS.map((u,idx)=>{
+    let c = 0;
+    u.words.forEach((w,i)=>{ if(state.mastered[keyOf(idx,i)]) c++; });
+    return '<button class="pill ' + (idx===state.cur?'on':'') + '" onclick="switchUnit(' + idx + ')">' +
+           'Unit ' + u.n + ' · ' + u.en + '<span class="cnt">' + c + '/' + u.words.length + '</span></button>';
+  }).join('');
+}
+
+function render(){
+  buildUnitTabs();
+  const u = state.cur;
+  const list = filteredWords(u);
+  const grid = document.getElementById('grid');
+  if(!list.length){
+    grid.innerHTML = '<div class="empty" style="grid-column:1/-1">没有匹配的单词，换个关键词试试。</div>';
+  } else {
+    grid.innerHTML = list.map(w=>{
+      const key = keyOf(u, w._i);
+      const done = !!state.mastered[key];
+      return '<div class="vcard ' + (done?'done':'') + '" id="card-' + key + '" onclick="speakKey(\'' + key + '\')">' +
+        '<button class="spk" title="点读发音" onclick="event.stopPropagation();speakKey(\'' + key + '\')">🔊</button>' +
+        '<div class="w">' + esc(w.w) + '</div>' +
+        '<div class="ph">' + esc(w.ph) + (w.pos ? '<span class="pos">' + esc(w.pos) + '</span>' : '') + '</div>' +
+        '<div class="cn ' + (state.showCn?'':'hide') + '">' + esc(w.cn) + '</div>' +
+        (w.fm ? '<div class="fm">' + esc(w.fm) + '</div>' : '') +
+        '<button class="master ' + (done?'on':'') + '" onclick="event.stopPropagation();toggleMaster(\'' + key + '\')">' +
+          (done?'✓ 已掌握':'＋ 标记掌握') + '</button>' +
+      '</div>';
+    }).join('');
+  }
+  document.getElementById('speed').value = String(state.speed);
+  document.getElementById('btnCn').textContent = state.showCn ? '🙈 隐藏中文' : '👁 显示中文';
+  document.getElementById('search').value = state.filter;
+  const hint = '当前：<b>Unit ' + UNITS[u].n + ' ' + UNITS[u].en + '（' + UNITS[u].cn + '）</b> · 显示 ' + list.length + ' / ' + UNITS[u].words.length + ' 词';
+  document.getElementById('hintline').innerHTML = hint + ' &nbsp;｜&nbsp; 点卡片或 🔊 听发音，会读的点「已掌握」；点读发音优先使用在线词典，无网络时自动改用本机语音。';
+  updateStats();
+}
+
+function updateStats(){
+  let done = 0;
+  UNITS.forEach((u,ui)=>u.words.forEach((w,i)=>{ if(state.mastered[keyOf(ui,i)]) done++; }));
+  const pct = TOTAL ? Math.round(done/TOTAL*100) : 0;
+  document.getElementById('ringNum').textContent = pct + '%';
+  document.getElementById('ringSub').textContent = done + '/' + TOTAL;
+  document.getElementById('ringArc').setAttribute('stroke-dasharray', (pct*2.01).toFixed(1) + ' 201');
+}
+
+/* ==================== ACTIONS ==================== */
+function switchUnit(i){ stopAll(); state.cur = i; save(); render(); window.scrollTo({top:0,behavior:'smooth'}); }
+function toggleMaster(key){
+  if(state.mastered[key]) delete state.mastered[key]; else state.mastered[key] = true;
+  save(); render();
+}
+function setSpeed(v){ state.speed = parseFloat(v) || 1; save(); }
+function toggleCn(){ state.showCn = !state.showCn; save(); render(); }
+function setFilter(v){ state.filter = v; save(); render(); }
+function resetAll(){
+  if(!confirm('确定清空全部「已掌握」记录和进度吗？')) return;
+  stopAll(); state.mastered = {}; save(); render(); toast('进度已重置');
+}
+
+let toastTimer = null;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('on');
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('on'), 2200);
+}
+
+/* ==================== INIT ==================== */
+render();
+
+</script>
+</body>
+</html>
